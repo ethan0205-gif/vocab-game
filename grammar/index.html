@@ -1,0 +1,1698 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="author" content="최강영어 안일선 원장님">
+<meta name="color-scheme" content="light dark">
+<title>최강영문법퀴즈</title>
+<style>
+/* ==========================================================================
+   [own-look] 이 페이지가 될 수 있는 세 가지 — 재질도 색도 서로 겹치지 않게
+   1) 모눈 시험지와 빨간 펜 — 하얀 모눈 종이 위 빨간 채점 자국. 재질: 종이 / 색: 흰 종이·빨강.
+   2) 체육관 철제 사물함 줄 — 차가운 강철 사물함에 오렌지 번호표. 재질: 분체 도장 강철 / 색: 쿨그레이·오렌지.
+   3) 필통 안감의 코발트 블루 펠트 위로 쏟아진 문법 카드덱 — 재질: 필통 안감 펠트 + 두꺼운 카드지 / 색: 코발트 블루·크림·형광 옐로.
+
+   고른 것: 3) "필통 문법 카드덱".
+   앱 이름은 '최강영문법퀴즈' — '필통' 교재의 문법을 하루 10장 카드로 뽑는 게임이라는 이 페이지에만 있는 것이라 3번을 고른다.
+   바탕색: 빛이 있을 때는 필통 안감 코발트 블루(#1B46D6), 다크 모드는 불을 낮춘 같은 필통의 네이비(#081030).
+   배치: 한 번에 한 장씩 넘기는 카드덱 — 홈은 카드가 겹쳐 놓인 덱(오늘의 10장이 맨 위 카드),
+   문제는 화면 가운데 크림색 카드 한 장, 결과는 도장이 찍힌 카드. 단추·탭도 카드 모서리와 두꺼운 잉크 테두리,
+   옆으로 밀린 하드 섀도로 카드지 느낌을 낸다. (흰 카드 목록을 나열하는 앱 레이아웃은 쓰지 않는다.)
+   ========================================================================== */
+
+:root {
+  color-scheme: light dark;
+  --bg: #1B46D6;
+  --bg-deep: #1233A6;
+  --on-bg: #FFFFFF;
+  --on-bg-sub: #D6E1FF;
+  --dot: rgba(255, 255, 255, 0.085);
+  --card: #FFFDF3;
+  --card-2: #F4EDD8;
+  --ink: #14204A;
+  --muted: #46527A;
+  --card-line: #14204A;
+  --soft-line: #C9C2A8;
+  --shadow: #0B1F6B;
+  --pop: #FFE14D;
+  --pop-ink: #1B1A06;
+  --mint: #22C58B;
+  --mint-ink: #062B1D;
+  --mint-soft: #DDF8EC;
+  --mint-line: #0E7A54;
+  --coral: #FF6B57;
+  --coral-ink: #3E0B05;
+  --coral-soft: #FFE3DD;
+  --coral-line: #B3331F;
+  --streak-ink: #3E0B05;
+  --hl: #FFE14D;
+  --hl-ink: #1B1A06;
+  --chip-ink: #14204A;
+  --blue-chip: #7ED0FF;
+  --violet-chip: #B9A7FF;
+  --pink-chip: #FFA7C9;
+  --orange-chip: #FF9F6E;
+  --radius: 22px;
+  --font-body: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+  --font-display: 'Jua', 'Pretendard', 'Apple SD Gothic Neo', sans-serif;
+  --font-heavy: 'Black Han Sans', 'Jua', 'Pretendard', sans-serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #081030;
+    --bg-deep: #050B24;
+    --on-bg: #F5F7FF;
+    --on-bg-sub: #B7C3F5;
+    --dot: rgba(255, 255, 255, 0.05);
+    --card: #1A2458;
+    --card-2: #131C46;
+    --ink: #F3F6FF;
+    --muted: #AEBBE8;
+    --card-line: #030717;
+    --soft-line: #3A4785;
+    --shadow: #020617;
+    --mint-soft: #113B33;
+    --mint-line: #2FD69A;
+    --coral-soft: #45211F;
+    --coral-line: #FF7B68;
+    --streak-ink: #FFD2C9;
+  }
+}
+
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg);
+  color: var(--on-bg);
+  font-family: var(--font-body);
+  line-height: 1.45;
+  overflow-x: hidden;
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  background-image: radial-gradient(circle at 12px 12px, var(--dot) 1.7px, transparent 1.9px);
+  background-size: 24px 24px;
+  min-height: 100dvh;
+}
+button { font-family: inherit; color: inherit; cursor: pointer; touch-action: manipulation; }
+button:focus-visible { outline: 3px solid var(--pop); outline-offset: 2px; }
+[hidden] { display: none !important; }
+
+.app {
+  max-width: 840px;
+  margin: 0 auto;
+  min-height: 100dvh;
+  padding: 14px 16px calc(28px + env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.view { display: none; flex-direction: column; gap: 16px; }
+.view.active { display: flex; }
+
+/* ---------------------------------------------------------------- topbar */
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.logo-chip {
+  background: #FFFFFF;
+  border: 2px solid var(--card-line);
+  border-radius: 14px;
+  padding: 5px 10px;
+  box-shadow: 0 3px 0 var(--shadow);
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  flex-shrink: 0;
+}
+.logo-chip img { display: block; height: 25px; width: auto; }
+.level-pill {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(255, 255, 255, 0.13);
+  border: 2px solid rgba(255, 255, 255, 0.45);
+  border-radius: 999px;
+  padding: 5px 10px 5px 9px;
+  min-height: 44px;
+  color: var(--on-bg);
+  font-family: var(--font-display);
+  font-size: 15px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.level-pill .lv-name { font-size: 17px; line-height: 1; }
+.level-pill .lv-mini {
+  width: 52px;
+  height: 9px;
+  background: rgba(0, 0, 0, 0.28);
+  border-radius: 99px;
+  overflow: hidden;
+  display: block;
+}
+.level-pill .lv-mini i { display: block; height: 100%; width: 0%; background: var(--pop); border-radius: 99px; transition: width .4s ease; }
+.level-pill .lv-xp { font-family: var(--font-body); font-size: 11.5px; font-weight: 700; color: var(--on-bg-sub); }
+@media (max-width: 420px) {
+  .level-pill .lv-xp { display: none; }
+  .level-pill .lv-mini { width: 44px; }
+  .logo-chip img { height: 23px; }
+}
+
+/* ---------------------------------------------------------------- app title */
+.brand-head { display: flex; flex-direction: column; gap: 1px; padding: 0 2px; margin-top: -2px; }
+.app-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(29px, 8vw, 40px);
+  line-height: 1.12;
+  letter-spacing: -0.015em;
+  color: var(--on-bg);
+  text-shadow: 0 3px 0 var(--bg-deep);
+  word-break: keep-all;
+}
+.app-sub { margin: 0; font-size: 13px; font-weight: 700; color: var(--on-bg-sub); letter-spacing: 0.01em; }
+
+/* ---------------------------------------------------------------- card */
+.card {
+  position: relative;
+  background: var(--card);
+  color: var(--ink);
+  border: 2.5px solid var(--card-line);
+  border-radius: var(--radius);
+  box-shadow: 0 6px 0 var(--shadow);
+  padding: 18px 18px 18px;
+}
+.card-label {
+  font-family: var(--font-display);
+  font-size: 13px;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+}
+
+/* ---------------------------------------------------------------- home hero deck */
+.hero-deck { position: relative; padding: 8px 4px 8px; }
+.hero-deck::before, .hero-deck::after {
+  content: "";
+  position: absolute;
+  inset: 14px 10px 2px 14px;
+  border-radius: var(--radius);
+  border: 2.5px solid var(--card-line);
+  box-shadow: 0 5px 0 var(--shadow);
+  z-index: 0;
+}
+.hero-deck::before { background: var(--pink-chip); transform: rotate(-3.2deg); }
+.hero-deck::after { background: var(--blue-chip); transform: rotate(2.4deg); inset: 12px 14px 4px 8px; }
+.hero-card { z-index: 1; transform: rotate(-0.6deg); }
+.hero-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.streak-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: var(--coral-soft);
+  color: var(--streak-ink);
+  border: 2px solid var(--coral-line);
+  border-radius: 999px;
+  padding: 3px 11px;
+  font-size: 13.5px;
+  font-weight: 800;
+}
+.streak-chip b { font-family: var(--font-display); font-size: 16px; font-weight: 400; }
+.hero-title {
+  margin: 10px 0 4px;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(25px, 6.4vw, 34px);
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+}
+.hero-title .hl {
+  background: linear-gradient(transparent 58%, var(--hl) 58%, var(--hl) 94%, transparent 94%);
+  padding: 0 2px;
+}
+.hero-sub { margin: 0 0 12px; font-size: 14.5px; color: var(--muted); font-weight: 600; }
+.hero-actions { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin-bottom: 14px; }
+
+.btn-pop, .btn-ink, .btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 52px;
+  padding: 10px 22px;
+  border-radius: 16px;
+  border: 2.5px solid var(--card-line);
+  font-family: var(--font-display);
+  font-size: 19px;
+  font-weight: 400;
+  box-shadow: 0 4px 0 var(--shadow);
+  transition: transform .08s ease, box-shadow .08s ease;
+  user-select: none;
+}
+.btn-pop { background: var(--pop); color: var(--pop-ink); }
+.btn-ink { background: var(--ink); color: var(--card); }
+.btn-ghost { background: var(--card-2); color: var(--ink); font-size: 16px; min-height: 46px; padding: 8px 16px; box-shadow: 0 3px 0 var(--shadow); }
+.btn-pop:active, .btn-ink:active, .btn-ghost:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--shadow); }
+.btn-pop:disabled, .btn-ink:disabled, .btn-ghost:disabled { opacity: .45; cursor: default; }
+
+.hero-stamp {
+  width: 96px; height: 96px;
+  border-radius: 50%;
+  border: 3px solid var(--coral-line);
+  color: var(--coral-line);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  transform: rotate(-11deg);
+  font-family: var(--font-display);
+  line-height: 1;
+  margin-left: auto;
+  animation: stampIn .38s cubic-bezier(.2,1.5,.5,1) both;
+}
+.hero-stamp .st-lbl { font-size: 11.5px; letter-spacing: 0.08em; }
+.hero-stamp .st-score { font-family: var(--font-heavy); font-size: 24px; letter-spacing: -0.02em; }
+.hero-stamp .st-sub { font-size: 10.5px; margin-top: 2px; }
+@keyframes stampIn {
+  0% { opacity: 0; transform: rotate(-17deg) scale(1.12); }
+  100% { opacity: 1; transform: rotate(-11deg) scale(1); }
+}
+
+.stamp-board { border-top: 2px dashed var(--soft-line); padding-top: 11px; }
+.stamp-head { display: flex; justify-content: space-between; align-items: baseline; font-size: 13px; font-weight: 800; color: var(--muted); margin-bottom: 8px; }
+.stamp-head .mono { font-size: 12px; font-weight: 600; }
+.stamps { list-style: none; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; margin: 0; padding: 0; }
+.stamp-cell { display: flex; flex-direction: column; align-items: center; gap: 4px; min-width: 0; }
+.stamp-cell .st-circle {
+  width: 100%;
+  max-width: 46px;
+  aspect-ratio: 1 / 1;
+  border-radius: 50%;
+  border: 2px dashed var(--soft-line);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-size: 20px;
+  color: var(--soft-line);
+  background: transparent;
+}
+.stamp-cell .st-wd { font-size: 11.5px; font-weight: 700; color: var(--muted); white-space: nowrap; }
+.stamp-cell.done .st-circle {
+  border: 2.5px solid var(--card-line);
+  background: var(--pop);
+  color: var(--pop-ink);
+  box-shadow: 0 3px 0 var(--shadow);
+  transform: rotate(-6deg);
+  animation: stampIn .32s cubic-bezier(.2,1.5,.5,1) both;
+}
+.stamp-cell.done .st-wd { color: var(--ink); }
+.stamp-cell.today .st-circle { border-color: var(--coral-line); border-style: solid; }
+.stamp-cell.today .st-wd { color: var(--coral-line); font-weight: 900; }
+
+/* ---------------------------------------------------------------- sections */
+.block { display: flex; flex-direction: column; gap: 10px; }
+.block-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; flex-wrap: wrap; padding: 0 2px; }
+.sec-title { margin: 0; font-family: var(--font-display); font-weight: 400; font-size: 22px; color: var(--on-bg); letter-spacing: -0.01em; }
+.sec-title.small { font-size: 19px; }
+.sec-sub { margin: 0; font-size: 13px; color: var(--on-bg-sub); font-weight: 600; }
+
+.chapter-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+@media (min-width: 700px) { .chapter-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.chapter-card {
+  min-height: 108px;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 12px 13px 12px;
+  border-radius: 18px;
+  border: 2.5px solid var(--card-line);
+  box-shadow: 0 5px 0 var(--shadow);
+  color: var(--chip-ink);
+  transition: transform .08s ease, box-shadow .08s ease;
+  min-width: 0;
+}
+.chapter-card:active { transform: translateY(3px) rotate(-1deg); box-shadow: 0 2px 0 var(--shadow); }
+.chapter-card.chc-0 { background: #FFE14D; }
+.chapter-card.chc-1 { background: #7DE3B5; }
+.chapter-card.chc-2 { background: #FFAD7D; }
+.chapter-card.chc-3 { background: #C3B4FF; }
+.chapter-card.chc-4 { background: #7ED0FF; }
+.chapter-card.chc-5 { background: #FFA7C9; }
+.ch-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+.ch-no { font-family: var(--font-display); font-size: 15px; opacity: .85; }
+.ch-go { font-size: 12.5px; font-weight: 800; background: rgba(20, 32, 74, 0.14); border-radius: 999px; padding: 2px 8px; white-space: nowrap; }
+.ch-name { font-family: var(--font-display); font-size: 20px; line-height: 1.15; letter-spacing: -0.01em; word-break: keep-all; }
+.ch-meta { display: flex; align-items: baseline; justify-content: space-between; gap: 6px; font-size: 12px; font-weight: 800; margin-top: auto; }
+.ch-meta .ch-tot { opacity: .78; font-weight: 700; white-space: nowrap; }
+.chapter-card .bar { height: 9px; border-radius: 99px; background: rgba(20, 32, 74, 0.18); border: 1.5px solid rgba(20, 32, 74, 0.55); overflow: hidden; }
+.chapter-card .bar i { display: block; height: 100%; width: 0%; background: #14204A; border-radius: 99px; transition: width .4s ease; }
+
+/* ---------------------------------------------------------------- wrong deck + stats */
+.wrong-deck {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  background: var(--card);
+  color: var(--ink);
+  border: 2.5px solid var(--card-line);
+  border-radius: var(--radius);
+  box-shadow: 0 6px 0 var(--shadow);
+  padding: 16px 18px;
+  position: relative;
+  overflow: hidden;
+}
+.wrong-deck::after {
+  content: "";
+  position: absolute;
+  right: -26px; top: -26px;
+  width: 92px; height: 92px;
+  border-radius: 18px;
+  background: var(--coral-soft);
+  border: 2.5px solid var(--coral-line);
+  transform: rotate(24deg);
+  z-index: 0;
+}
+.wd-left { position: relative; z-index: 1; min-width: 0; flex: 1 1 180px; }
+.wd-title { font-family: var(--font-display); font-size: 21px; }
+.wd-sub { margin: 2px 0 0; font-size: 13px; color: var(--muted); font-weight: 600; }
+.wd-right { position: relative; z-index: 1; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.wd-count { font-family: var(--font-display); font-size: 17px; white-space: nowrap; }
+.wd-count b { font-family: var(--font-heavy); font-weight: 400; font-size: 26px; color: var(--coral-line); margin-right: 1px; }
+.wrong-deck .btn-ink { min-height: 48px; font-size: 16.5px; padding: 8px 16px; box-shadow: 0 4px 0 var(--shadow); }
+
+.stats-strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+.stat {
+  background: rgba(255, 255, 255, 0.11);
+  border: 2px solid rgba(255, 255, 255, 0.32);
+  border-radius: 16px;
+  padding: 9px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  color: var(--on-bg);
+  min-width: 0;
+}
+.stat span { font-size: 11.5px; font-weight: 700; color: var(--on-bg-sub); }
+.stat b { font-family: var(--font-display); font-weight: 400; font-size: 22px; line-height: 1.15; }
+
+.settings-row { display: flex; justify-content: center; }
+.sound-toggle {
+  min-height: 44px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  border: 2px solid rgba(255, 255, 255, 0.4);
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--on-bg);
+  font-size: 13.5px;
+  font-weight: 700;
+}
+
+/* ---------------------------------------------------------------- footer credit */
+.credit {
+  text-align: center;
+  font-size: 13px;
+  color: var(--on-bg-sub);
+  font-weight: 600;
+  padding: 6px 0 2px;
+  letter-spacing: 0.01em;
+}
+.credit strong { color: var(--on-bg); font-weight: 800; }
+.credit .credit-name { color: var(--on-bg); font-weight: 800; }
+
+/* ---------------------------------------------------------------- quiz view */
+.quiz-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.icon-btn {
+  min-height: 44px;
+  padding: 6px 12px;
+  border-radius: 13px;
+  border: 2px solid rgba(255, 255, 255, 0.45);
+  background: rgba(255, 255, 255, 0.12);
+  color: var(--on-bg);
+  font-size: 14px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.quiz-mode { font-family: var(--font-display); font-size: 17px; color: var(--on-bg); text-align: center; flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.xp-pill {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: var(--pop);
+  color: var(--pop-ink);
+  border: 2px solid var(--card-line);
+  box-shadow: 0 3px 0 var(--shadow);
+  font-family: var(--font-display);
+  font-size: 14.5px;
+  white-space: nowrap;
+}
+.quiz-progress { display: flex; flex-direction: column; gap: 6px; }
+.pips { display: flex; gap: 5px; }
+.pip {
+  flex: 1;
+  height: 9px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.22);
+  border: 1.5px solid rgba(255, 255, 255, 0.32);
+  transition: background .2s ease;
+}
+.pip.ok { background: var(--mint); border-color: #06402B; }
+.pip.no { background: var(--coral); border-color: #5E160B; }
+.pip.now { outline: 2px solid var(--pop); outline-offset: 1px; }
+.quiz-run { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+#qCounter { font-family: var(--font-display); font-size: 16px; color: var(--on-bg); }
+.combo-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  background: var(--pop);
+  color: var(--pop-ink);
+  border: 2px solid var(--card-line);
+  border-radius: 999px;
+  padding: 2px 11px;
+  font-family: var(--font-display);
+  font-size: 14px;
+  box-shadow: 0 3px 0 var(--shadow);
+  animation: comboPop .28s cubic-bezier(.2,1.6,.5,1) both;
+}
+.combo-chip b { font-family: var(--font-heavy); font-weight: 400; font-size: 16px; }
+@keyframes comboPop { 0% { transform: scale(.4) rotate(-8deg); } 100% { transform: scale(1) rotate(0); } }
+
+.q-card { display: flex; flex-direction: column; gap: 12px; padding: 16px 16px 18px; transition: border-color .15s ease; }
+.q-card.is-ok { border-color: var(--mint-line); }
+.q-card.is-no { border-color: var(--coral-line); }
+.q-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.q-no { font-family: var(--font-heavy); font-weight: 400; font-size: 30px; line-height: 1; color: var(--ink); letter-spacing: -0.01em; }
+.q-badges { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; justify-content: flex-end; }
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 800;
+  border: 1.5px solid var(--soft-line);
+  background: var(--card-2);
+  color: var(--ink);
+  white-space: nowrap;
+}
+.badge.type.t-ab { background: var(--pop); color: var(--pop-ink); border-color: var(--card-line); }
+.badge.type.t-ox { background: var(--blue-chip); color: #0A2A44; border-color: #0A2A44; }
+.badge.g { background: var(--coral-soft); color: var(--coral-line); border-color: var(--coral-line); }
+.q-stem { font-size: 14px; font-weight: 800; color: var(--muted); }
+.q-sentence {
+  font-size: clamp(19px, 5.1vw, 23px);
+  font-weight: 650;
+  line-height: 1.62;
+  letter-spacing: -0.005em;
+  color: var(--ink);
+  padding: 13px 14px;
+  background: var(--card-2);
+  border: 2px solid var(--soft-line);
+  border-radius: 16px;
+  word-break: normal;
+  overflow-wrap: anywhere;
+}
+.q-sentence .blank {
+  display: inline-block;
+  min-width: 4.4em;
+  height: 1.35em;
+  vertical-align: -0.25em;
+  margin: 0 3px;
+  border-bottom: 3px solid var(--ink);
+  border-radius: 8px 8px 4px 4px;
+  background: var(--hl);
+  color: var(--pop-ink);
+  font-family: var(--font-display);
+  font-size: 0.82em;
+  line-height: 1.35em;
+  text-align: center;
+  box-shadow: inset 0 0 0 1.5px rgba(20, 32, 74, 0.22);
+}
+.q-sentence u.q-ul { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 4px; text-decoration-color: var(--coral-line); background: rgba(255, 107, 87, 0.16); border-radius: 4px; padding: 0 2px; }
+.q-sentence u.q-ul.good { text-decoration-color: var(--mint-line); background: rgba(34, 197, 139, 0.2); }
+.q-sentence u.q-ul.bad { text-decoration-style: wavy; }
+.q-sentence strong.hl-good { background: linear-gradient(transparent 55%, rgba(34, 197, 139, 0.45) 55%); color: var(--ink); font-weight: 800; text-decoration: underline; text-decoration-thickness: 3px; text-decoration-color: var(--mint-line); text-underline-offset: 4px; border-radius: 4px; padding: 0 2px; }
+
+.q-options { display: grid; gap: 10px; }
+.q-options.ab { grid-template-columns: 1fr; }
+.q-options.ox { grid-template-columns: 1fr 1fr; gap: 12px; }
+.opt-btn, .ox-btn {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 60px;
+  padding: 10px 14px;
+  border-radius: 16px;
+  border: 2.5px solid var(--card-line);
+  background: var(--card);
+  color: var(--ink);
+  box-shadow: 0 4px 0 var(--shadow);
+  font-size: 19px;
+  font-weight: 750;
+  text-align: left;
+  transition: transform .08s ease, box-shadow .08s ease, background .15s ease;
+}
+.opt-btn:active:not(:disabled), .ox-btn:active:not(:disabled) { transform: translateY(3px); box-shadow: 0 1px 0 var(--shadow); }
+.opt-key {
+  flex-shrink: 0;
+  width: 34px; height: 34px;
+  border-radius: 10px;
+  border: 2px solid var(--card-line);
+  background: var(--card-2);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-size: 18px;
+}
+.opt-txt { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.opt-btn.correct { background: var(--mint-soft); border-color: var(--mint-line); color: var(--ink); }
+.opt-btn.correct .opt-key { background: var(--mint); color: var(--mint-ink); border-color: var(--card-line); }
+.opt-btn.wrong { background: var(--coral-soft); border-color: var(--coral-line); color: var(--ink); }
+.opt-btn.wrong .opt-key { background: var(--coral); color: var(--coral-ink); }
+.opt-btn.dim, .ox-btn.dim { opacity: .42; }
+.opt-mark { font-family: var(--font-display); font-size: 19px; flex-shrink: 0; }
+.opt-btn.correct .opt-mark { color: var(--mint-line); }
+.opt-btn.wrong .opt-mark { color: var(--coral-line); }
+
+.ox-btn { flex-direction: column; justify-content: center; align-items: center; gap: 2px; min-height: 84px; text-align: center; padding: 10px 8px; }
+.ox-mark { font-family: var(--font-heavy); font-weight: 400; font-size: 34px; line-height: 1; }
+.ox-lbl { font-size: 14px; font-weight: 800; }
+.ox-o { background: var(--mint-soft); border-color: var(--mint-line); }
+.ox-o .ox-mark { color: var(--mint-line); }
+.ox-x { background: var(--coral-soft); border-color: var(--coral-line); }
+.ox-x .ox-mark { color: var(--coral-line); }
+.ox-btn.correct { background: var(--mint); border-color: var(--card-line); color: var(--mint-ink); }
+.ox-btn.correct .ox-mark { color: var(--mint-ink); }
+.ox-x.correct { background: var(--coral); color: var(--coral-ink); }
+.ox-x.correct .ox-mark { color: var(--coral-ink); }
+.ox-btn.wrong { border-width: 3.5px; border-style: dashed; }
+.ox-btn:disabled, .opt-btn:disabled { cursor: default; }
+
+.q-feedback {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 10px 13px;
+  border-radius: 14px;
+  border: 2px solid var(--mint-line);
+  background: var(--mint-soft);
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: 17px;
+  line-height: 1.3;
+  animation: fbIn .22s ease both;
+}
+.q-feedback.no { border-color: var(--coral-line); background: var(--coral-soft); }
+.q-feedback .fb-main { flex: 1; min-width: 0; }
+.q-feedback .fb-xp { font-family: var(--font-body); font-size: 12.5px; font-weight: 800; background: rgba(20, 32, 74, 0.1); border-radius: 999px; padding: 3px 9px; white-space: nowrap; }
+@keyframes fbIn { 0% { opacity: 0; transform: translateY(6px); } 100% { opacity: 1; transform: none; } }
+
+.q-explain { display: flex; flex-direction: column; gap: 8px; border-top: 2px dashed var(--soft-line); padding-top: 11px; }
+.ex-row { display: flex; gap: 9px; align-items: flex-start; }
+.ex-tag {
+  flex-shrink: 0;
+  font-size: 11.5px;
+  font-weight: 800;
+  padding: 2px 8px;
+  border-radius: 8px;
+  background: var(--card-2);
+  border: 1.5px solid var(--soft-line);
+  color: var(--muted);
+  margin-top: 2px;
+  white-space: nowrap;
+}
+.ex-row p { margin: 0; font-size: 15px; line-height: 1.55; color: var(--ink); font-weight: 600; }
+.ex-row p.note { font-weight: 700; }
+.ex-fix {
+  font-size: 15px;
+  line-height: 1.55;
+  padding: 9px 11px;
+  border-radius: 12px;
+  background: var(--mint-soft);
+  border: 1.5px solid var(--mint-line);
+  color: var(--ink);
+  font-weight: 650;
+}
+.ex-fix .fix-lbl { display: block; font-family: var(--font-display); font-size: 12.5px; color: var(--mint-line); margin-bottom: 1px; }
+.ex-fix strong { font-weight: 800; text-decoration: underline; text-decoration-thickness: 2.5px; text-underline-offset: 3px; }
+.ex-src { font-size: 11.5px; color: var(--muted); font-weight: 600; }
+
+.q-next-wrap { display: flex; justify-content: stretch; }
+.q-next-wrap .btn-pop { width: 100%; }
+
+/* ---------------------------------------------------------------- result view */
+.result-card { display: flex; flex-direction: column; gap: 12px; }
+.result-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.result-headline { flex: 1; min-width: 0; }
+.result-seal {
+  width: 104px; height: 104px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  border: 3px solid var(--coral-line);
+  color: var(--coral-line);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  transform: rotate(-9deg);
+  font-family: var(--font-display);
+  line-height: 1;
+  animation: stampIn .42s cubic-bezier(.2,1.5,.5,1) both;
+}
+.result-seal.perfect { border-color: var(--mint-line); color: var(--mint-line); }
+.result-seal .seal-score { font-family: var(--font-heavy); font-weight: 400; font-size: 30px; letter-spacing: -0.02em; }
+.result-seal .seal-lbl { font-size: 11px; letter-spacing: 0.08em; margin-top: 3px; }
+.result-title { margin: 0; font-family: var(--font-display); font-weight: 400; font-size: clamp(25px, 6.2vw, 33px); line-height: 1.15; }
+.result-sub { margin: 5px 0 0; font-size: 14.5px; color: var(--muted); font-weight: 600; }
+.result-note {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  align-self: flex-start;
+  background: var(--pop);
+  color: var(--pop-ink);
+  border: 2px solid var(--card-line);
+  border-radius: 12px;
+  padding: 5px 11px;
+  font-size: 13.5px;
+  font-weight: 800;
+  box-shadow: 0 3px 0 var(--shadow);
+}
+.result-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+@media (max-width: 440px) { .result-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.rs {
+  background: var(--card-2);
+  border: 2px solid var(--soft-line);
+  border-radius: 14px;
+  padding: 8px 9px;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+.rs span { font-size: 11.5px; font-weight: 800; color: var(--muted); }
+.rs b { font-family: var(--font-display); font-weight: 400; font-size: 21px; line-height: 1.2; white-space: nowrap; }
+.lv-bar-wrap { display: flex; align-items: center; gap: 10px; }
+.lv-bar-wrap .bar { flex: 1; height: 13px; border-radius: 99px; background: var(--card-2); border: 2px solid var(--card-line); overflow: hidden; }
+.lv-bar-wrap .bar i { display: block; height: 100%; width: 0%; background: var(--pop); border-radius: 99px; transition: width .6s ease; }
+.lv-bar-wrap span { font-size: 12px; font-weight: 700; color: var(--muted); white-space: nowrap; }
+
+.wrong-item {
+  background: var(--card);
+  color: var(--ink);
+  border: 2.5px solid var(--card-line);
+  border-radius: 18px;
+  box-shadow: 0 5px 0 var(--shadow);
+  padding: 13px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin-bottom: 10px;
+}
+.wrong-item .wi-sent { font-size: 16.5px; font-weight: 650; line-height: 1.55; overflow-wrap: anywhere; }
+.wrong-item .wi-sent strong { font-weight: 800; text-decoration: underline; text-decoration-thickness: 2.5px; text-underline-offset: 3px; text-decoration-color: var(--mint-line); background: rgba(34, 197, 139, 0.2); border-radius: 4px; padding: 0 2px; }
+.wrong-item .wi-sent u { text-decoration-color: var(--mint-line); text-decoration-thickness: 2.5px; text-underline-offset: 3px; font-weight: 800; }
+.wi-ans { display: flex; flex-wrap: wrap; gap: 6px; font-size: 12.5px; font-weight: 800; }
+.wi-ans .your { background: var(--coral-soft); color: var(--coral-line); border: 1.5px solid var(--coral-line); border-radius: 999px; padding: 2px 9px; }
+.wi-ans .right { background: var(--mint-soft); color: var(--mint-line); border: 1.5px solid var(--mint-line); border-radius: 999px; padding: 2px 9px; }
+.wi-exp { font-size: 13.5px; line-height: 1.5; color: var(--ink); font-weight: 600; }
+.wi-exp b { color: var(--muted); font-weight: 800; margin-right: 4px; }
+.perfect-panel {
+  background: var(--card);
+  color: var(--ink);
+  border: 2.5px solid var(--card-line);
+  border-radius: 18px;
+  box-shadow: 0 5px 0 var(--shadow);
+  padding: 18px;
+  text-align: center;
+  font-family: var(--font-display);
+  font-size: 18px;
+}
+.result-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+@media (max-width: 420px) { .result-actions { grid-template-columns: 1fr; } }
+.result-actions .btn-pop, .result-actions .btn-ink { width: 100%; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .001s !important; transition-duration: .001s !important; }
+}
+@media (prefers-color-scheme: dark) {
+  /* 다크 모드에서는 형광 밴드 위 흰 글자가 묻히므로 노란 글자로 반전한다 */
+  .hero-title .hl { background: none; color: var(--pop); padding: 0; }
+}
+</style>
+</head>
+<body>
+<div class="app">
+
+  <!-- ============ HOME ============ -->
+  <main id="view-home" class="view active">
+    <header class="topbar">
+      <div class="logo-chip"><img src="data:image/png;base64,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" alt="최강영어 최강수학 로고"></div>
+      <div class="level-pill" id="levelPill" aria-label="레벨과 경험치">
+        <span class="lv-name" id="lvName">Lv.1</span>
+        <span class="lv-mini" aria-hidden="true"><i id="lvFill"></i></span>
+        <span class="lv-xp" id="lvXp">0 / 80 XP</span>
+      </div>
+    </header>
+
+    <div class="brand-head">
+      <h1 class="app-title">최강영문법퀴즈</h1>
+      <p class="app-sub">필통 실력 영문법 · 하루 10장 카드 챌린지</p>
+    </div>
+
+    <section class="hero-deck" aria-label="오늘의 10문제">
+      <article class="card hero-card">
+        <div class="hero-top">
+          <span class="card-label">TODAY'S DECK · <span id="todayLabel"></span></span>
+          <span class="streak-chip" id="streakChip">🔥 <b>0</b>일 연속</span>
+        </div>
+        <h1 class="hero-title">오늘의 <span class="hl">문법 카드</span> 10장</h1>
+        <p class="hero-sub" id="heroSub">매일 새 덱이 열려요. 하루 10장이면 문법 감각이 살아나요!</p>
+        <div class="hero-actions">
+          <button type="button" id="dailyBtn" class="btn-pop">10문제 뽑기 <span aria-hidden="true">→</span></button>
+          <div class="hero-stamp" id="heroStamp" hidden>
+            <span class="st-lbl">오늘의 도장</span>
+            <span class="st-score" id="heroStampScore">8/10</span>
+            <span class="st-sub">CLEAR</span>
+          </div>
+        </div>
+        <div class="stamp-board">
+          <div class="stamp-head"><span>7일 출석 도장판</span><span class="mono" id="weekRange"></span></div>
+          <ol class="stamps" id="stamps"></ol>
+        </div>
+      </article>
+    </section>
+
+    <section class="block" aria-label="챕터별 도전">
+      <div class="block-head">
+        <h2 class="sec-title">챕터별 10문제 도전</h2>
+        <p class="sec-sub">원하는 챕터 덱을 골라 뽑아요</p>
+      </div>
+      <div class="chapter-grid" id="chapterGrid"></div>
+    </section>
+
+    <section class="block" aria-label="오답 복습과 기록">
+      <div class="wrong-deck" id="wrongDeck">
+        <div class="wd-left">
+          <div class="wd-title">오답 복습 덱</div>
+          <p class="wd-sub" id="wrongSub">틀린 문제가 카드처럼 쌓여 있어요. 다시 맞히면 덱에서 졸업!</p>
+        </div>
+        <div class="wd-right">
+          <span class="wd-count"><b id="wrongCount">0</b>장</span>
+          <button type="button" id="reviewBtn" class="btn-ink">복습 뽑기</button>
+        </div>
+      </div>
+      <div class="stats-strip">
+        <div class="stat"><span>총 풀이</span><b id="statTotal">0</b></div>
+        <div class="stat"><span>전체 정답률</span><b id="statAcc">0%</b></div>
+        <div class="stat"><span>최고 콤보</span><b id="statCombo">0</b></div>
+      </div>
+    </section>
+
+    <div class="settings-row">
+      <button type="button" id="soundToggle" class="sound-toggle" aria-pressed="true">🔊 효과음 켬</button>
+    </div>
+
+    <footer class="credit"><span class="credit-name">최강영문법퀴즈</span> · 제작 · <strong>최강영어 안일선 원장님</strong></footer>
+  </main>
+
+  <!-- ============ QUIZ ============ -->
+  <main id="view-quiz" class="view">
+    <header class="quiz-top">
+      <button type="button" id="quitBtn" class="icon-btn">← 나가기</button>
+      <div class="quiz-mode" id="modeLabel">오늘의 10문제</div>
+      <div class="xp-pill" id="quizXp">⚡ 0 XP</div>
+    </header>
+    <div class="quiz-progress">
+      <div class="pips" id="pips" aria-hidden="true"></div>
+      <div class="quiz-run">
+        <span id="qCounter">1 / 10</span>
+        <span class="combo-chip" id="comboChip" hidden>🔥 <b>x2</b></span>
+      </div>
+    </div>
+    <article class="card q-card" id="qCard">
+      <div class="q-head">
+        <span class="q-no" id="qNo">Q1</span>
+        <div class="q-badges">
+          <span class="badge type t-ab" id="qType">2지선다</span>
+          <span class="badge src" id="qSrc">CH 1</span>
+          <span class="badge g" id="qTag" hidden></span>
+        </div>
+      </div>
+      <div class="q-stem" id="qStem">빈칸에 들어갈 알맞은 표현을 고르세요.</div>
+      <div class="q-sentence" id="qSentence" lang="en"></div>
+      <div class="q-options ab" id="qOptions"></div>
+      <div class="q-feedback" id="qFeedback" hidden aria-live="polite">
+        <span class="fb-main" id="fbMain"></span>
+        <span class="fb-xp" id="fbXp"></span>
+      </div>
+      <div class="q-explain" id="qExplain" hidden>
+        <div class="ex-fix" id="exFix" hidden></div>
+        <div class="ex-row"><span class="ex-tag">해석</span><p id="exKo"></p></div>
+        <div class="ex-row"><span class="ex-tag">핵심</span><p id="exNote" class="note"></p></div>
+        <div class="ex-src" id="exSrc"></div>
+      </div>
+      <div class="q-next-wrap">
+        <button type="button" id="nextBtn" class="btn-pop" hidden>다음 카드 →</button>
+      </div>
+    </article>
+  </main>
+
+  <!-- ============ RESULT ============ -->
+  <main id="view-result" class="view">
+    <article class="card result-card">
+      <div class="result-top">
+        <div class="result-headline">
+          <span class="card-label" id="resultLabel">DAILY QUEST CLEAR</span>
+          <h2 class="result-title" id="resultTitle">멋진 클리어!</h2>
+          <p class="result-sub" id="resultSub"></p>
+        </div>
+        <div class="result-seal" id="resultSeal">
+          <span class="seal-score" id="sealScore">8/10</span>
+          <span class="seal-lbl">SCORE</span>
+        </div>
+      </div>
+      <div class="result-note" id="resultNote">🔥 1일 연속 출석!</div>
+      <div class="result-stats">
+        <div class="rs"><span>정답률</span><b id="rsAcc">80%</b></div>
+        <div class="rs"><span>획득 XP</span><b id="rsXp">+0 XP</b></div>
+        <div class="rs"><span>최고 콤보</span><b id="rsCombo">0</b></div>
+        <div class="rs"><span>레벨</span><b id="rsLevel">Lv.1</b></div>
+      </div>
+      <div class="lv-bar-wrap">
+        <div class="bar"><i id="rsLvBar"></i></div>
+        <span id="rsLvText"></span>
+      </div>
+    </article>
+
+    <section class="block" id="wrongListBlock" aria-label="틀린 카드 다시 보기">
+      <div class="block-head" id="wrongListHead">
+        <h3 class="sec-title small">틀린 카드 다시 보기</h3>
+        <p class="sec-sub" id="wrongListSub"></p>
+      </div>
+      <div id="wrongList"></div>
+    </section>
+
+    <div class="result-actions">
+      <button type="button" id="retryBtn" class="btn-ink">틀린 카드만 다시 뽑기</button>
+      <button type="button" id="homeBtn" class="btn-pop">홈으로 <span aria-hidden="true">→</span></button>
+    </div>
+
+    <footer class="credit"><span class="credit-name">최강영문법퀴즈</span> · 제작 · <strong>최강영어 안일선 원장님</strong></footer>
+  </main>
+
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ======================= 데이터 (빌드 시 주입) ======================= */
+  var QUIZ = {"meta":{"chapters":[{"t":"문장의 구조","e":"Sentence Structure","g":"문장의 뼈대(동사·준동사·병렬·수 일치)를 바로 세우는 단원입니다."},{"t":"동사","e":"Verbs","g":"시제와 태를 정확히 써서 사건의 시간과 관점을 흐리지 않는 단원입니다."},{"t":"준동사","e":"Verbals","g":"분사·부정사·동명사를 자리와 의미에 맞게 골라 쓰는 힘을 기르는 단원입니다."},{"t":"형용사·부사·비교","e":"Adjectives, Adverbs and Comparison","g":"꾸미는 말의 자리와 비교의 기준을 정확히 잡는 단원입니다."},{"t":"연결사","e":"Connectives","g":"절과 절을 잇는 접속사와 명사를 잇는 관계사를 구별해 쓰는 단원입니다."},{"t":"대명사·조동사·가정법","e":"Pronouns, Modals and Subjunctives","g":"가리키는 말을 분명히 하고, 조동사의 뉘앙스와 가정의 표현을 익히는 단원입니다."}],"units":[{"no":1,"c":0,"t":"문장과 동사","e":"Sentence and Verb","f":"한 문장에 동사는 하나, 나머지는 준동사로 — 동사 자리와 준동사 자리를 구별합니다."},{"no":2,"c":0,"t":"병렬과 어순","e":"Parallelism and Word Order","f":"같은 자리의 말은 같은 모양으로 — 병렬 구조와 도치 어순을 정리합니다."},{"no":3,"c":0,"t":"수 일치","e":"Subject-Verb Agreement","f":"주어가 무엇인지 끝까지 찾아 동사의 수를 맞춥니다."},{"no":4,"c":1,"t":"시제","e":"Tense","f":"현재·과거·완료·미래를 시간 표현과 함께 판단합니다."},{"no":5,"c":1,"t":"수동태","e":"Passive Voice","f":"행위의 주체보다 대상이 중요할 때 쓰는 태, 능동과 바꿔 쓰는 힘을 기릅니다."},{"no":6,"c":2,"t":"분사","e":"Participles","f":"-ing와 -ed, 능동과 수동을 가려 쓰는 분사의 기본과 분사구문."},{"no":7,"c":2,"t":"to부정사","e":"Infinitives","f":"명사·형용사·부사로 두루 쓰이는 to부정사의 세 얼굴과 원형부정사."},{"no":8,"c":2,"t":"동명사","e":"Gerunds","f":"동사를 명사로 바꿔 쓰는 동명사의 자리와 관용 표현."},{"no":9,"c":2,"t":"부정사와 동명사","e":"Infinitives vs. Gerunds","f":"목적어 자리에 무엇이 오는지, 의미가 어떻게 달라지는지 비교합니다."},{"no":10,"c":3,"t":"형용사와 부사","e":"Adjectives and Adverbs","f":"명사를 꾸미는 형용사, 동사·형용사를 꾸미는 부사 — 자리로 구별합니다."},{"no":11,"c":3,"t":"비교","e":"Comparison","f":"비교급·최상급의 형태와 비교 구문을 정확히 씁니다."},{"no":12,"c":4,"t":"접속사","e":"Conjunctions","f":"등위·상관·종속접속사의 짝과 의미를 정리합니다."},{"no":13,"c":4,"t":"관계사","e":"Relatives","f":"명사를 이어 주는 관계대명사·관계부사의 선택과 생략 규칙."},{"no":14,"c":5,"t":"대명사","e":"Pronouns","f":"무엇을 가리키는지 분명히, 수와 격도 정확히 맞춥니다."},{"no":15,"c":5,"t":"조동사와 가정법","e":"Modals and Subjunctives","f":"조동사의 뉘앙스와 가정의 세 가지 형태를 정리합니다."}],"sections":[{"c":0,"u":0,"tag":"A","t":"동사 vs. 준동사","e":"Finite Verb vs. Non-finite"},{"c":0,"u":0,"tag":"B","t":"동사와 보어","e":"Verb and Complement"},{"c":0,"u":1,"tag":"A","t":"병렬 구조","e":"Parallelism"},{"c":0,"u":1,"tag":"B","t":"어순과 도치","e":"Word Order and Inversion"},{"c":0,"u":2,"tag":"A","t":"주어와 동사의 수 일치","e":"Subject-Verb Agreement"},{"c":0,"u":2,"tag":"B","t":"수 일치의 함정","e":"Agreement Traps"},{"c":1,"u":3,"tag":"A","t":"현재·과거·미래 시제","e":"Present, Past, Future"},{"c":1,"u":3,"tag":"B","t":"완료 시제","e":"Perfect Tenses"},{"c":1,"u":3,"tag":"C","t":"시제의 일치","e":"Sequence of Tenses"},{"c":1,"u":4,"tag":"A","t":"수동태의 기본","e":"Passive Voice"},{"c":1,"u":4,"tag":"B","t":"주의해야 할 수동태","e":"Passive Traps"},{"c":2,"u":5,"tag":"A","t":"분사의 기본","e":"Participle Basics"},{"c":2,"u":5,"tag":"B","t":"분사구문","e":"Participial Construction"},{"c":2,"u":5,"tag":"C","t":"주의해야 할 분사","e":"Participle Traps"},{"c":2,"u":6,"tag":"A","t":"to부정사의 용법","e":"Uses of the Infinitive"},{"c":2,"u":6,"tag":"B","t":"원형부정사","e":"Bare Infinitives"},{"c":2,"u":7,"tag":"A","t":"동명사의 용법","e":"Uses of the Gerund"},{"c":2,"u":7,"tag":"B","t":"동명사 관용 표현","e":"Gerund Expressions"},{"c":2,"u":8,"tag":"A","t":"목적어로 쓰이는 부정사·동명사","e":"Objects of Verbs"},{"c":2,"u":8,"tag":"B","t":"의미가 달라지는 동사","e":"Verbs with Two Meanings"},{"c":3,"u":9,"tag":"A","t":"형용사·부사의 역할","e":"Roles"},{"c":3,"u":9,"tag":"B","t":"주의해야 할 형용사·부사","e":"Adjective and Adverb Traps"},{"c":3,"u":10,"tag":"A","t":"비교급·최상급","e":"Comparatives and Superlatives"},{"c":3,"u":10,"tag":"B","t":"비교 구문","e":"Comparative Expressions"},{"c":3,"u":10,"tag":"C","t":"원급을 이용한 표현","e":"As ... as"},{"c":4,"u":11,"tag":"A","t":"등위접속사와 상관접속사","e":"Coordinating Conjunctions"},{"c":4,"u":11,"tag":"B","t":"종속접속사","e":"Subordinating Conjunctions"},{"c":4,"u":12,"tag":"A","t":"관계대명사","e":"Relative Pronouns"},{"c":4,"u":12,"tag":"B","t":"관계부사","e":"Relative Adverbs"},{"c":4,"u":12,"tag":"C","t":"관계사 주의 사항","e":"Relative Traps"},{"c":5,"u":13,"tag":"A","t":"인칭·소유·재귀대명사","e":"Personal Pronouns"},{"c":5,"u":13,"tag":"B","t":"부정대명사","e":"Indefinite Pronouns"},{"c":5,"u":13,"tag":"C","t":"대명사 주의 사항","e":"Pronoun Traps"},{"c":5,"u":14,"tag":"A","t":"조동사의 용법","e":"Modal Verbs"},{"c":5,"u":14,"tag":"B","t":"조동사 + have p.p.","e":"Modal Perfect"},{"c":5,"u":14,"tag":"C","t":"가정법","e":"Subjunctive"}],"count":592,"withAlt":509,"oxOnly":83},"items":[[1,0,0,0,"The report ","submitted","submitting"," by the research team last week surprised everyone.","지난주 연구팀이 제출한 보고서는 모두를 놀라게 했다.","보고서는 ‘제출되는’ 대상이므로 과거분사 submitted로 수식한다.","","E.A","c1u01A:EA0"],[2,0,0,0,"The children ","playing","played"," in the yard belong to the family next door.","마당에서 놀고 있는 아이들은 옆집 가족의 아이들이다.","아이들이 ‘놀고 있는’ 주체이므로 현재분사 playing이 맞다.","","E.A","c1u01A:EA1"],[3,0,0,0,"","Reading","Read"," the reviews before you buy anything online saves a lot of money.","온라인에서 무엇이든 사기 전에 후기를 읽는 것은 돈을 많이 아껴 준다.","주어 자리에는 동명사 Reading이 와야 한다. Read는 동사라 주어가 될 수 없다.","","E.A","c1u01A:EA2"],[4,0,0,0,"The coach asked the players ","to stay","stay"," calm until the final whistle.","코치는 선수들에게 마지막 휘슬이 울릴 때까지 침착하라고 요청했다.","ask는 목적격보어로 to부정사를 취한다. 동사원형은 사역·지각동사의 보어 자리다.","모의 기출 응용","E.A","c1u01A:EA3"],[5,0,0,1,"The manager had the broken sign ","replaced","replace"," before the opening.","매니저는 개업 전에 망가진 간판을 교체하게 했다.","목적어 the broken sign과 replace의 관계가 수동이므로 과거분사 replaced.","","E.A","c1u01B:EA0"],[6,0,0,1,"Our teacher encourages us ","to ask","ask"," questions at any time.","우리 선생님은 우리가 언제든 질문하도록 격려하신다.","encourage는 목적격보어로 to부정사를 취한다.","","E.A","c1u01B:EA1"],[7,0,0,1,"I felt the ground ","shake","shaken"," during the earthquake.","나는 지진 동안 땅이 흔들리는 것을 느꼈다.","지각동사 feel 뒤에서 목적어가 동작의 주체이므로 동사원형 shake가 맞다.","","E.A","c1u01B:EA2"],[8,0,0,1,"They appointed her ","manager","a manager"," of the new branch.","그들은 그녀를 새 지점의 지점장으로 임명했다.","appoint는 목적격보어로 명사를 취하며, 직책 명사 앞에는 관사를 쓰지 않는다.","","E.A","c1u01B:EA3"],[9,0,0,0,"The girl ","singing","sang"," on the stage is my cousin.","무대에서 노래하고 있는 소녀는 내 사촌이다.","진행의 의미를 나타내는 현재분사 singing이 맞다.","","E.B","c1u01A:EB0"],[10,0,0,0,"The museum ","opened","to open"," last spring has already drawn a million visitors.","지난봄에 문을 연 박물관은 벌써 백만 명의 방문객을 끌어들였다.","‘문을 연’이라는 완료·수동의 의미이므로 과거분사 opened로 고친다.","","E.B","c1u01A:EB1"],[11,0,0,0,"","To finish",""," the project on time, the team worked through the weekend.","프로젝트를 제때 끝내기 위해 그 팀은 주말 내내 일했다.","목적을 나타내는 to부정사 부사구이므로 그대로 둔다.","","E.B.ok","c1u01A:EB2"],[12,0,0,0,"My grandmother enjoys ","growing","to grow"," vegetables in her small garden.","할머니는 작은 텃밭에서 채소 기르는 것을 즐기신다.","enjoy는 목적어로 동명사를 취하므로 growing으로 고친다.","","E.B","c1u01A:EB3"],[13,0,0,1,"The room smelled ","strange","strangely"," after the rain.","비가 온 뒤 방에서 이상한 냄새가 났다.","감각동사 smell의 주격보어는 형용사이므로 strange로 고친다.","","E.B","c1u01B:EB0"],[14,0,0,1,"His explanation sounded ","convincing",""," to everyone in the room.","그의 설명은 방 안의 모든 사람에게 설득력 있게 들렸다.","감각동사 sound의 주격보어로 형용사 convincing이 맞다.","","E.B.ok","c1u01B:EB1"],[15,0,0,1,"The company made the workers ","work","to work"," overtime without pay.","그 회사는 노동자들을 무급으로 초과근무하게 했다.","사역동사 make의 목적격보어는 동사원형이므로 work로 고친다.","","E.B","c1u01B:EB2"],[16,0,0,1,"We watched the sun ","set",""," behind the mountains.","우리는 해가 산 뒤로 지는 것을 지켜보았다.","지각동사 watch의 목적격보어로 동사원형 set이 맞다.","","E.B.ok","c1u01B:EB3"],[17,0,0,0,"The letter ","written","wrote"," by my father is now in a museum.","아버지가 쓴 편지는 지금 박물관에 있다.","편지는 ‘쓰이는’ 대상이므로 과거분사 written.","","C","c1u01A:C0"],[18,0,0,0,"Learning a new language ","requires","require"," patience and daily practice.","새 언어를 배우는 것은 인내와 매일의 연습을 필요로 한다.","동명사 주어 Learning은 단수 취급.","","C","c1u01A:C1"],[19,0,0,0,"We saw the baby ","sleeping","slept"," peacefully in the stroller.","우리는 아기가 유모차에서 평화롭게 자고 있는 것을 보았다.","지각동사 saw 뒤 진행의 현재분사.","","C","c1u01A:C2"],[20,0,0,1,"The judge found the witness ","honest","honestly",".","판사는 그 증인이 정직하다고 판단했다.","find의 목적격보어는 형용사.","","C","c1u01B:C0"],[21,0,0,1,"Let me ","explain","to explain"," the rules once more.","내가 규칙을 한 번 더 설명하게 해 주세요.","사역동사 let 뒤에는 동사원형.","","C","c1u01B:C1"],[22,0,0,1,"The noise kept me ","awake","wake"," all night.","그 소음 때문에 나는 밤새 깨어 있었다.","keep의 목적격보어로 형용사 awake.","","C","c1u01B:C2"],[23,0,0,0,"The village ","lying","lain"," at the foot of the mountain has only one road.","산기슭에 자리한 그 마을에는 길이 하나뿐이다.","마을이 ‘자리한’ 주체이므로 현재분사 lying.","","R","u01:R0"],[24,0,0,0,"","Driving","Drive"," in heavy rain requires extra care.","폭우 속 운전은 각별한 주의가 필요하다.","주어 자리에는 동명사 Driving이 온다.","","R","u01:R1"],[25,0,0,0,"The documents ","signed","signing"," by the director were sent to the court.","이사가 서명한 서류는 법원으로 보내졌다.","서류는 ‘서명되는’ 대상이므로 과거분사 signed.","","R","u01:R2"],[26,0,0,0,"We saw a man ","running","ran"," toward the station.","우리는 한 남자가 역 쪽으로 달려가는 것을 보았다.","지각동사 saw의 목적격보어로 진행의 현재분사 running도 가능하나, 진행 장면이므로 running이 적절하다.","","R","u01:R3"],[27,0,0,0,"The scientist ","interviewed","interviewing"," by the reporter explained her findings.","기자가 인터뷰한 그 과학자는 자신의 연구 결과를 설명했다.","과학자는 ‘인터뷰받는’ 대상이므로 과거분사 interviewed.","","CH","ch1:CH0"],[28,0,0,0,"","Watching","Watch"," too much television can harm children's eyes.","텔레비전을 너무 많이 보는 것은 아이들의 눈을 해칠 수 있다.","주어 자리에는 동명사 Watching.","","CH","ch1:CH1"],[29,0,0,0,"The rain made us ","stay","staying"," indoors all afternoon.","비 때문에 우리는 오후 내내 실내에 머물렀다.","사역동사 make + 목적어 + 동사원형 stay.","","CH","ch1:CH2"],[30,0,0,0,"The soup tasted ","salty","saltily",", so we added water.","수프가 짜서 우리는 물을 더 넣었다.","감각동사 taste의 주격보어는 형용사 salty.","","CH","ch1:CH3"],[31,0,0,0,"The man ","taking","taken"," the photo is a famous journalist.","사진을 찍고 있는 그 남자는 유명한 기자다.","사진사가 찍는 주체이므로 현재분사 taking.","","FX","u01:FX0"],[32,0,0,0,"The letter ","written","wrote"," in pencil was hard to read.","연필로 쓰인 그 편지는 읽기 어려웠다.","편지는 쓰이는 대상이므로 과거분사 written.","","FX","u01:FX1"],[33,0,0,0,"She had her car ","washed","wash"," before the trip.","그녀는 여행 전에 세차를 했다.","have + 목적어 + 과거분사(수동).","","FX","u01:FX2"],[34,0,0,0,"The song ","playing","played"," on the radio was written by my uncle.","라디오에서 흐르던 그 노래는 삼촌이 쓴 것이다.","노래가 흐르는 주체이므로 현재분사 playing.","","FX","u01:FX3"],[35,0,0,0,"Remember ","to lock","locking"," the door when you leave.","나갈 때 문을 잠그는 것을 잊지 마라.","앞으로 할 일은 remember to부정사.","","FX","u01:FX4"],[36,0,0,0,"The company stopped ","hiring","to hire"," new staff last year.","그 회사는 작년에 신입 사원 채용을 중단했다.","stop -ing는 ‘~하는 것을 멈추다’.","","FX","u01:FX5"],[37,0,0,0,"I am used to ","getting","get"," up early.","나는 일찍 일어나는 것에 익숙하다.","be used to의 to는 전치사.","","FX","u01:FX6"],[38,0,0,0,"The teacher had us ","write","to write"," a short essay.","선생님은 우리에게 짧은 글을 쓰게 했다.","사역동사 have의 목적격보어는 동사원형.","","FX","u01:FX7"],[39,0,1,2,"The job requires patience, creativity, and ","attention","attentive"," to detail.","그 일에는 인내, 창의성, 세부 사항에 대한 주의가 필요하다.","명사 patience, creativity와 병렬이므로 명사 attention이 맞다.","","E.A","c1u02A:EA0"],[40,0,1,2,"The new policy is designed to cut costs and ","improve","improving"," service.","새 정책은 비용을 줄이고 서비스를 개선하도록 설계되었다.","to cut과 병렬이므로 동사원형 improve가 온다.","","E.A","c1u02A:EA1"],[41,0,1,2,"She speaks not only Spanish but also ","Japanese","in Japanese",".","그녀는 스페인어뿐만 아니라 일본어도 한다.","not only A but also B에서 A가 언어 명사이므로 B도 명사 Japanese여야 한다.","","E.A","c1u02A:EA2"],[42,0,1,2,"The room was small but ","comfortable","comfortably",".","그 방은 작지만 편안했다.","형용사 small과 병렬이므로 형용사 comfortable이 맞다.","","E.A","c1u02A:EA3"],[43,0,1,3,"Not until midnight ","did","was"," the rain stop.","자정이 되어서야 비가 그쳤다.","Not until 부사구가 문두에 왔으므로 조동사 did를 끌어와 도치한다.","","E.A","c1u02B:EA0"],[44,0,1,3,"At the top of the hill ","stands","standing"," an old temple.","언덕 꼭대기에 오래된 절이 서 있다.","장소 부사구 문두 → 동사 stands + 주어 an old temple.","","E.A","c1u02B:EA1"],[45,0,1,3,"","Seldom","Seldomly"," do we see such heavy snow in this region.","우리는 이 지역에서 그렇게 많은 눈을 거의 보지 못한다.","Seldom은 그 자체가 부정 부사이므로 Seldomly를 쓰지 않는다.","","E.A","c1u02B:EA2"],[46,0,1,3,"No sooner had she arrived ","than","when"," the meeting began.","그녀가 도착하자마자 회의가 시작되었다.","No sooner ... than 짝으로 쓰므로 than이 맞다.","","E.A","c1u02B:EA3"],[47,0,1,2,"The teacher told us to read the chapter and ","take",""," notes.","선생님은 우리에게 그 장을 읽고 필기하라고 말씀하셨다.","to read와 병렬이므로 동사원형 take가 맞다.","","E.B.ok","c1u02A:EB0"],[48,0,1,2,"His speech was long, boring, and ","confusing","",".","그의 연설은 길고 지루하고 혼란스러웠다.","형용사 long, boring과 병렬이므로 confusing이 맞다.","","E.B.ok","c1u02A:EB1"],[49,0,1,2,"We can either go by train ","or",""," by bus.","우리는 기차로 가거나 버스로 갈 수 있다.","either A or B 구조가 바르게 쓰였다.","","E.B.ok","c1u02A:EB2"],[50,0,1,2,"The doctor advised him to rest and ","drink","drinking"," water.","의사는 그에게 쉬고 물을 마시라고 조언했다.","to rest와 병렬이 되어야 하므로 drink로 고친다.","","E.B","c1u02A:EB3"],[51,0,1,3,"Only then ","did",""," he realize his mistake.","그제서야 그는 자신의 실수를 깨달았다.","only+부사 뒤에서 조동사 도치가 이루어져 맞다.","","E.B.ok","c1u02B:EB0"],[52,0,1,3,"Here ","comes",""," the train we have been waiting for.","우리가 기다리던 기차가 여기 온다.","Here 문두 → 동사 + 주어 어순으로 맞다.","","E.B.ok","c1u02B:EB1"],[53,0,1,3,"Never ","have I","I have"," seen such a huge crowd.","나는 그렇게 큰 인파를 본 적이 없다.","부정어 Never가 문두에 오면 「조동사 + 주어」 어순으로 도치한다. 현재완료 경험이므로 have I seen.","","E.B","c1u02B:EB2"],[54,0,1,3,"Under the tree ","were sitting",""," two boys.","나무 아래에 두 소년이 앉아 있었다.","장소 부사구 문두 → 동사 + 주어 도치로 맞다.","","E.B.ok","c1u02B:EB3"],[55,0,1,2,"The festival attracts both local visitors and ","foreigners","foreigner",".","그 축제는 지역 방문객과 외국인 모두를 끌어들인다.","both A and B에서 A가 복수이므로 B도 복수.","","C","c1u02A:C0"],[56,0,1,2,"He neither apologized ","nor","or"," explained the mistake.","그는 사과하지도 실수를 설명하지도 않았다.","neither A nor B 짝.","","C","c1u02A:C1"],[57,0,1,2,"The course teaches students how to plan, write, and ","present","presenting"," a report.","그 강좌는 학생들에게 보고서를 계획하고 쓰고 발표하는 법을 가르친다.","to plan, write와 병렬.","","C","c1u02A:C2"],[58,0,1,3,"Hardly ","had he","he had"," finished dinner when the phone rang.","그가 저녁을 먹자마자 전화가 울렸다.","Hardly 문두 → had he 도치.","","C","c1u02B:C0"],[59,0,1,3,"Nowhere in the city ","can","is"," you find cheaper tickets.","이 도시 어디에서도 더 싼 표를 찾을 수 없다.","부정어 문두 → can you find 도치.","","C","c1u02B:C1"],[60,0,1,3,"Only when you listen carefully ","can you","you can"," understand him.","조심해서 들어야만 그의 말을 이해할 수 있다.","only + 부사절 뒤에서 도치.","","C","c1u02B:C2"],[61,0,1,2,"The new app is simple, fast, and ","easy","easily"," to use.","새 앱은 간단하고 빠르며 쓰기 쉽다.","형용사 simple, fast와 병렬이므로 easy.","","R","u02:R0"],[62,0,1,2,"She enjoys hiking, camping, and ","fishing","to fish",".","그녀는 하이킹, 캠핑, 낚시를 즐긴다.","동명사끼리 병렬이므로 fishing.","","R","u02:R1"],[63,0,1,2,"The company not only raised salaries but also ","shortened","shorten"," working hours.","그 회사는 임금을 올렸을 뿐 아니라 근무 시간도 줄였다.","주어 The company에 맞춰 과거동사 shortened.","","R","u02:R2"],[64,0,1,2,"","Hardly","Hard"," had the concert begun when the lights went out.","콘서트가 시작하자마자 불이 꺼졌다.","Hardly ... when 짝으로 쓴다.","","R","u02:R3"],[65,0,1,2,"The show ","starts","started"," at seven tomorrow.","그 공연은 내일 7시에 시작한다.","정해진 일정은 현재시제로 미래를 나타낸다.","","FX","u02:FX0"],[66,0,1,2,"I have ","never","ever"," been to Europe.","나는 유럽에 가 본 적이 없다.","부정문에서는 never를 쓴다.","","FX","u02:FX1"],[67,0,1,2,"She ","had","has"," finished the letter when the phone rang.","전화가 울렸을 때 그녀는 편지를 끝낸 상태였다.","과거 이전의 완료는 과거완료.","","FX","u02:FX2"],[68,0,1,2,"The show ","will have","will"," started by the time we arrive.","우리가 도착할 즈음 공연은 시작되었을 것이다.","by the time + 미래 시점 → 미래완료.","","FX","u02:FX3"],[69,0,1,2,"He ","has","is"," been working here for three years.","그는 3년째 여기서 일하고 있다.","for + 기간의 계속은 현재완료진행.","","FX","u02:FX4"],[70,0,1,2,"We ","have","are"," known each other since 2010.","우리는 2010년부터 서로 알고 지냈다.","since + 시점에는 현재완료.","","FX","u02:FX5"],[71,0,1,2,"My father ","retired","has retired"," two years ago.","아버지는 2년 전에 은퇴하셨다.","ago가 있으므로 과거시제.","","FX","u02:FX6"],[72,0,1,2,"If it ","snows","will snow"," tomorrow, the game will be canceled.","내일 눈이 오면 경기는 취소될 것이다.","조건 부사절에서는 현재시제.","","FX","u02:FX7"],[73,0,2,4,"The variety of dishes ","is","are"," what makes this restaurant special.","이 식당을 특별하게 만드는 것은 다양한 요리다.","주어 The variety of dishes의 중심은 단수 variety이므로 is.","","E.A","c1u03A:EA0"],[74,0,2,4,"","Does","Do"," each of the rooms have a private bathroom?","각 방마다 욕실이 따로 있나요?","each of + 복수명사는 단수 취급하므로 Does.","","E.A","c1u03A:EA1"],[75,0,2,4,"The number of people working from home ","has","have"," risen sharply.","재택근무하는 사람의 수가 급격히 늘었다.","the number of + 복수명사는 단수 → has.","","E.A","c1u03A:EA2"],[76,0,2,4,"Physics ","was","were"," his favorite subject in high school.","물리학은 고등학교 때 그가 가장 좋아하던 과목이었다.","학문 이름 Physics는 단수 취급 → was.","","E.A","c1u03A:EA3"],[77,0,2,5,"The young ","are","is"," more likely to move to big cities.","젊은이들은 대도시로 옮길 가능성이 더 높다.","the + 형용사 the young은 복수 취급 → are.","","E.A","c1u03B:EA0"],[78,0,2,5,"Most of the furniture ","was","were"," damaged in the flood.","가구 대부분이 홍수로 망가졌다.","of 뒤가 불가산명사 furniture이므로 단수 was.","","E.A","c1u03B:EA1"],[79,0,2,5,"There ","are","is"," a pen and two notebooks on the desk.","책상 위에 펜 하나와 공책 두 권이 있다.","There 뒤 첫 명사가 단수라도 전체가 복수이면 are를 쓴다.","","E.A","c1u03B:EA2"],[80,0,2,5,"Thirty percent of the students ","live","lives"," off campus.","학생 30퍼센트가 교외에서 산다.","of 뒤가 복수 students이므로 복수 동사 live.","","E.A","c1u03B:EA3"],[81,0,2,4,"A number of volunteers ","were",""," helping at the shelter.","많은 자원봉사자가 보호소를 돕고 있었다.","a number of + 복수명사는 복수 취급 → were.","","E.B.ok","c1u03A:EB0"],[82,0,2,4,"Neither of the two answers ","is",""," correct.","두 답 중 어느 것도 맞지 않다.","neither of + 복수명사는 단수 취급 → is.","","E.B.ok","c1u03A:EB1"],[83,0,2,4,"Every student in my class ","owns",""," a dictionary.","우리 반 모든 학생이 사전을 한 권씩 가지고 있다.","every + 단수명사 → 단수 동사 owns.","","E.B.ok","c1u03A:EB2"],[84,0,2,4,"The paintings in the hall ","need","needs"," cleaning.","복도에 있는 그림들은 청소가 필요하다.","주어 The paintings가 복수이므로 need로 고친다.","","E.B","c1u03A:EB3"],[85,0,2,5,"The police ","are",""," investigating the case.","경찰이 그 사건을 조사하고 있다.","the police는 복수 취급 → are.","","E.B.ok","c1u03B:EB0"],[86,0,2,5,"Only one of the papers ","was",""," accepted.","논문 중 하나만 채택되었다.","one of + 복수명사는 단수 취급 → was.","","E.B.ok","c1u03B:EB1"],[87,0,2,5,"In the corner ","sit","sits"," two old chairs.","구석에 낡은 의자 두 개가 놓여 있다.","주어 two old chairs가 복수이므로 sit으로 고친다.","","E.B","c1u03B:EB2"],[88,0,2,5,"The information you sent ","was","were"," very helpful.","네가 보낸 정보는 매우 도움이 되었다.","information은 불가산명사로 단수 취급 → was.","","E.B","c1u03B:EB3"],[89,0,2,4,"The cost of the repairs ","was","were"," higher than expected.","수리비가 예상보다 많이 들었다.","주어는 단수 The cost.","","C","c1u03A:C0"],[90,0,2,4,"Some of the cake ","has","have"," already been eaten.","케이크의 일부는 이미 먹혔다.","of 뒤가 단수 the cake.","","C","c1u03A:C1"],[91,0,2,4,"One of my best friends ","lives","live"," in Canada.","내 가장 친한 친구 중 한 명이 캐나다에 산다.","one of + 복수명사는 단수 취급.","","C","c1u03A:C2"],[92,0,2,5,"Neither the manager nor the clerks ","were","was"," aware of the change.","매니저도 점원들도 그 변화를 몰랐다.","neither A nor B는 B에 일치.","","C","c1u03B:C0"],[93,0,2,5,"The team ","is","are"," playing its first game tonight.","그 팀은 오늘 밤 첫 경기를 치른다.","its로 보아 단수 취급.","","C","c1u03B:C1"],[94,0,2,5,"Two thirds of the land ","is","are"," covered with forest.","그 땅의 3분의 2가 숲으로 덮여 있다.","of 뒤 단수 the land.","","C","c1u03B:C2"],[95,0,2,4,"The number of cars on the road ","has","have"," doubled.","도로 위 자동차 수가 두 배가 되었다.","the number of는 단수.","","R","u03:R0"],[96,0,2,4,"Each of the students ","receives","receive"," a workbook.","학생 각자 학습서를 한 권씩 받는다.","each of는 단수 취급.","","R","u03:R1"],[97,0,2,4,"Most of the water ","is","are"," used for farming.","물 대부분은 농업에 쓰인다.","of 뒤 단수명사 water → is.","","R","u03:R2"],[98,0,2,4,"The poor ","need","needs"," more support from the city.","가난한 사람들은 도시의 더 많은 지원을 필요로 한다.","the + 형용사는 복수 취급.","","R","u03:R3"],[99,0,2,4,"The ","excited","exciting"," children could not sit still.","들뜬 아이들은 가만히 앉아 있지 못했다.","아이가 흥분을 느끼는 쪽이므로 excited.","","FX","u03:FX0"],[100,0,2,4,"","Hearing","Heard"," the noise, the dog barked.","그 소리를 듣고 개가 짖었다.","개가 듣는 주체이므로 현재분사 Hearing.","","FX","u03:FX1"],[101,0,2,4,"The book ","written","writing"," by her father became a bestseller.","그녀의 아버지가 쓴 책이 베스트셀러가 되었다.","책은 쓰이는 대상이므로 과거분사.","","FX","u03:FX2"],[102,0,2,4,"The ","tired","tiring"," workers went to bed early.","지친 노동자들은 일찍 잠자리에 들었다.","노동자가 피로를 느끼는 쪽이므로 tired.","","FX","u03:FX3"],[103,0,2,4,"","Having","Have"," eaten dinner, we watched a movie.","저녁을 먹고 우리는 영화를 봤다.","완료 분사구문 Having eaten.","","FX","u03:FX4"],[104,0,2,4,"The ","frightened","frightening"," child hid behind his mother.","겁먹은 아이가 어머니 뒤에 숨었다.","아이가 두려움을 느끼는 쪽이므로 frightened.","","FX","u03:FX5"],[105,0,2,4,"","Judging","Judged"," from the sky, rain is coming.","하늘로 보아 비가 올 것 같다.","Judging from은 굳어진 표현.","","FX","u03:FX6"],[106,0,2,4,"The ","broken","breaking"," window needs repair.","깨진 창문은 수리가 필요하다.","창문은 깨진 대상이므로 broken.","","FX","u03:FX7"],[107,1,3,6,"My brother ","goes","go"," to the gym three times a week.","내 형은 일주일에 세 번 체육관에 간다.","반복되는 습관이므로 3인칭 단수 현재 goes.","","E.A","c2u04A:EA0"],[108,1,3,6,"We will start the meeting as soon as the manager ","arrives","will arrive",".","매니저가 도착하는 대로 회의를 시작하겠습니다.","시간 부사절에서는 현재시제로 미래를 나타낸다.","","E.A","c2u04A:EA1"],[109,1,3,6,"They ","moved","have moved"," to Busan two years ago.","그들은 2년 전에 부산으로 이사했다.","two years ago라는 과거 시점이 있으므로 과거시제.","","E.A","c2u04A:EA2"],[110,1,3,7,"They ","have","are"," been friends for over twenty years.","그들은 20년 넘게 친구다.","for + 기간은 현재완료 계속.","","E.A","c2u04B:EA2"],[111,1,3,7,"We ","met","have met"," her at the conference last year.","우리는 작년 학회에서 그녀를 만났다.","last year가 있으므로 과거시제 met.","","E.A","c2u04B:EA4"],[112,1,3,8,"She said that she ","would","will"," call me later.","그녀는 나중에 전화하겠다고 말했다.","주절이 과거이므로 would로 맞춘다.","","E.A","c2u04C:EA0"],[113,1,3,8,"I thought the test ","was","is"," easy.","나는 시험이 쉬웠다고 생각했다.","주절이 과거이므로 과거시제 was.","","E.A","c2u04C:EA1"],[114,1,3,8,"He asked me where I ","lived","live",".","그는 내가 어디 사는지 물었다.","간접의문문도 주절이 과거이면 과거시제.","","E.A","c2u04C:EA2"],[115,1,3,8,"The guide explained that the earth ","goes","went"," around the sun.","가이드는 지구가 태양 주위를 돈다고 설명했다.","불변의 진리는 과거 주절 뒤에서도 현재시제.","","E.A","c2u04C:EA3"],[116,1,3,6,"Water ","boils",""," at 100 degrees Celsius.","물은 섭씨 100도에서 끓는다.","일반적 사실이므로 현재시제가 맞다.","","E.B.ok","c2u04A:EB0"],[117,1,3,6,"The movie ","was",""," boring, so we left early.","그 영화는 지루해서 우리는 일찍 나왔다.","과거의 일이므로 과거시제가 맞다.","","E.B.ok","c2u04A:EB1"],[118,1,3,6,"I will ask her when I ","see","will see"," her tomorrow.","나는 내일 그녀를 만나면 물어볼 것이다.","when 절에서는 현재시제 see.","","E.B","c2u04A:EB2"],[119,1,3,6,"He ","used","uses"," to play the guitar in a band.","그는 예전에 밴드에서 기타를 쳤다.","과거의 습관은 used to로 쓴다.","","E.B","c2u04A:EB3"],[120,1,3,7,"I ","have",""," read that book three times.","나는 그 책을 세 번 읽었다.","횟수를 나타내는 경험의 현재완료가 맞다.","","E.B.ok","c2u04B:EB0"],[121,1,3,7,"She ","has",""," worked here since she graduated.","그녀는 졸업한 뒤로 여기서 일해 왔다.","since + 절과 함께 계속을 나타내는 현재완료가 맞다.","","E.B.ok","c2u04B:EB1"],[122,1,3,7,"I ","visited","have visited"," my uncle last summer.","나는 지난여름 삼촌을 방문했다.","last summer가 있으므로 과거시제.","","E.B","c2u04B:EB2"],[123,1,3,7,"He ","finished","has finished"," the report yesterday.","그는 어제 보고서를 끝냈다.","yesterday는 현재완료와 함께 쓸 수 없다.","","E.B","c2u04B:EB3"],[124,1,3,8,"They told us that they ","were",""," tired.","그들은 피곤하다고 우리에게 말했다.","주절이 과거이므로 were가 맞다.","","E.B.ok","c2u04C:EB0"],[125,1,3,8,"I heard that she ","had",""," moved to Daegu.","나는 그녀가 대구로 이사했다고 들었다.","주절보다 이전의 일이므로 과거완료가 맞다.","","E.B.ok","c2u04C:EB1"],[126,1,3,8,"He said that he ","was","is"," hungry.","그는 배고프다고 말했다.","주절이 과거이므로 was로 고친다.","","E.B","c2u04C:EB2"],[127,1,3,8,"She asked if I ","could","can"," swim.","그녀는 내가 수영할 수 있는지 물었다.","주절이 과거이므로 could.","","E.B","c2u04C:EB3"],[128,1,3,6,"The museum ","closes","close"," at six on weekdays.","그 박물관은 평일 6시에 문을 닫는다.","주어가 단수이므로 closes.","","C","c2u04A:C0"],[129,1,3,6,"If it ","rains","will rain"," tomorrow, we will cancel the picnic.","내일 비가 오면 소풍을 취소하겠다.","조건 부사절에서는 현재시제.","","C","c2u04A:C1"],[130,1,3,6,"She ","visited","has visited"," her grandparents last weekend.","그녀는 지난 주말 조부모를 방문했다.","last weekend가 있으므로 과거시제.","","C","c2u04A:C2"],[131,1,3,7,"By the time we arrived, the concert ","had","has"," started.","우리가 도착했을 때 콘서트는 시작되어 있었다.","과거보다 이전의 일이므로 과거완료.","","C","c2u04B:C0"],[132,1,3,7,"She ","has been","is"," ill since last Monday.","그녀는 지난 월요일부터 아팠다.","since + 시점의 계속은 현재완료.","","C","c2u04B:C1"],[133,1,3,7,"I ","saw","have seen"," him at the library an hour ago.","나는 한 시간 전 도서관에서 그를 보았다.","ago가 있으므로 과거시제.","","C","c2u04B:C2"],[134,1,3,8,"I ","thought","think"," that he was right.","나는 그가 옳았다고 생각했다.","뒤 절이 과거이므로 주절도 과거.","","C","c2u04C:C0"],[135,1,3,8,"He said that the sun ","rises","rose"," in the east.","그는 해가 동쪽에서 뜬다고 말했다.","불변의 진리는 현재시제.","","C","c2u04C:C1"],[136,1,3,8,"We ","had","have"," finished the work before the meeting started.","회의가 시작되기 전에 우리는 일을 끝냈었다.","과거 이전의 일은 과거완료.","","C","c2u04C:C2"],[137,1,3,6,"She ","has","have"," worked at the bank for six years.","그녀는 6년째 은행에서 일한다.","3인칭 단수 주어이므로 has worked.","","R","u04:R0"],[138,1,3,6,"We ","went","have gone"," to the beach last Sunday.","우리는 지난 일요일 해변에 갔다.","last Sunday가 있으므로 과거시제.","","R","u04:R1"],[139,1,3,6,"I will wait here until he ","comes","will come"," back.","그가 돌아올 때까지 여기서 기다리겠다.","until 절에서는 현재시제로 미래를 나타낸다.","","R","u04:R2"],[140,1,3,6,"The movie ","had","has"," started before we arrived.","우리가 도착하기 전에 영화가 시작되었다.","과거보다 이전의 일이므로 과거완료.","","R","u04:R3"],[141,1,3,6,"The package ","was delivered","delivered"," to the wrong address yesterday.","그 소포는 어제 잘못된 주소로 배달되었다.","소포는 ‘배달되는’ 대상이므로 was delivered.","","CH","ch2:CH0"],[142,1,3,6,"I ","have","knew"," known him since we were children.","나는 어릴 때부터 그를 알고 지냈다.","since + 시점의 계속은 현재완료 known.","","CH","ch2:CH1"],[143,1,3,6,"The results ","will be posted","will post"," on the website tomorrow.","결과는 내일 웹사이트에 게시될 것이다.","결과는 ‘게시되는’ 대상이므로 will be posted.","","CH","ch2:CH2"],[144,1,3,6,"She ","had","has"," finished cooking before the guests arrived.","손님이 도착하기 전에 그녀는 요리를 마쳤다.","과거 이전의 일이므로 과거완료.","","CH","ch2:CH3"],[145,1,3,6,"The soup ","smells","smells to be"," delicious.","그 수프는 맛있는 냄새가 난다.","감각동사 smell은 그 자체로 ‘~한 냄새가 나다’를 뜻한다.","","FX","u04:FX0"],[146,1,3,6,"He speaks ","fluent","fluently"," English.","그는 유창한 영어를 한다.","명사 English를 꾸미는 형용사 fluent.","","FX","u04:FX1"],[147,1,3,6,"The children played ","happily","happy",".","아이들은 즐겁게 놀았다.","동사를 꾸미는 부사 happily.","","FX","u04:FX2"],[148,1,3,6,"I have ","little","few"," money this month.","이번 달에는 돈이 거의 없다.","money는 셀 수 없으므로 little.","","FX","u04:FX3"],[149,1,3,6,"The box is light ","enough","much"," to carry.","그 상자는 들 만큼 가볍다.","enough는 형용사 뒤에 온다.","","FX","u04:FX4"],[150,1,3,6,"She was ","extremely","extreme"," careful with the glass.","그녀는 유리잔을 극도로 조심했다.","형용사를 꾸미는 부사 extremely.","","FX","u04:FX5"],[151,1,3,6,"The room felt ","warm","warmly",".","방이 따뜻하게 느껴졌다.","감각동사 feel 뒤에는 형용사.","","FX","u04:FX6"],[152,1,3,6,"We had ","a few","a little"," chairs for the guests.","손님을 위한 의자가 몇 개 있었다.","chairs는 셀 수 있으므로 a few.","","FX","u04:FX7"],[153,1,4,9,"The letters ","were sent","sent"," to all the parents yesterday.","그 편지들은 어제 모든 학부모에게 보내졌다.","편지는 ‘보내지는’ 대상이므로 were sent.","","E.A","c2u05A:EA0"],[154,1,4,9,"This song ","is loved","loves"," by people of all ages.","이 노래는 모든 세대에게 사랑받는다.","by 이하가 있으므로 수동태 is loved.","","E.A","c2u05A:EA1"],[155,1,4,9,"The new law ","will be announced","will announce"," next week.","새 법이 다음 주에 발표될 것이다.","법은 ‘발표되는’ 대상이므로 will be announced.","","E.A","c2u05A:EA2"],[156,1,4,9,"The room ","is cleaned","cleans"," every morning by the staff.","그 방은 직원들이 매일 아침 청소한다.","방은 ‘청소되는’ 대상이므로 is cleaned.","","E.A","c2u05A:EA3"],[157,1,4,10,"The story ","was based","based"," on a true event.","그 이야기는 실화를 바탕으로 했다.","be based on은 수동태 표현이므로 was based on.","","E.A","c2u05B:EA0"],[158,1,4,10,"The town is known ","for","as"," its beautiful gardens.","그 마을은 아름다운 정원으로 유명하다.","be known for는 ‘~으로 유명하다’.","","E.A","c2u05B:EA1"],[159,1,4,10,"I was surprised ","at","by"," the news.","나는 그 소식에 놀랐다.","be surprised at은 굳어진 표현.","","E.A","c2u05B:EA2"],[160,1,4,10,"The field ","was covered","covered"," with snow.","들판이 눈으로 덮여 있었다.","be covered with 수동 표현이 맞다.","","E.A","c2u05B:EA3"],[161,1,4,9,"The tickets ","were sold",""," out within an hour.","표는 한 시간 안에 매진되었다.","표는 ‘팔리는’ 대상이므로 수동태가 맞다.","","E.B.ok","c2u05A:EB0"],[162,1,4,9,"She ","was asked",""," to lead the project.","그녀는 그 프로젝트를 이끌어 달라는 요청을 받았다.","ask의 수동태 was asked가 맞다.","","E.B.ok","c2u05A:EB1"],[163,1,4,9,"The accident ","happened","was happened"," near the bridge.","그 사고는 다리 근처에서 일어났다.","happen은 자동사라 수동태로 쓸 수 없다.","","E.B","c2u05A:EB2"],[164,1,4,9,"The building ","built",""," in 1920 is being repaired.","1920년에 지어진 그 건물은 보수 중이다.","과거분사 built가 The building을 수식하는 구조로 맞다.","","E.B.ok","c2u05A:EB3"],[165,1,4,10,"The problem ","occurred",""," during the test.","그 문제는 시험 중에 발생했다.","occur는 자동사라 능동태 occurred가 맞다.","","E.B.ok","c2u05B:EB0"],[166,1,4,10,"She ","is",""," satisfied with her result.","그녀는 결과에 만족한다.","be satisfied with가 맞다.","","E.B.ok","c2u05B:EB1"],[167,1,4,10,"The castle ","belonged","was belonged"," to a noble family.","그 성은 귀족 가문의 것이었다.","belong은 자동사라 수동태로 쓸 수 없다.","","E.B","c2u05B:EB2"],[168,1,4,10,"I am interested ","in","on"," modern art.","나는 현대 미술에 관심이 있다.","be interested in이 맞는 표현.","","E.B","c2u05B:EB3"],[169,1,4,9,"The project ","was","is"," completed by the team last month.","그 프로젝트는 지난달 팀에 의해 완료되었다.","last month가 있으므로 과거 수동태.","","C","c2u05A:C0"],[170,1,4,9,"He was seen ","to enter","enter"," the building at noon.","그는 정오에 그 건물에 들어가는 것이 목격되었다.","지각동사 수동태에서는 to부정사.","","C","c2u05A:C1"],[171,1,4,9,"The window ","was broken","was broke"," during the storm.","폭풍 동안 창문이 깨졌다.","수동태는 be + 과거분사.","","C","c2u05A:C2"],[172,1,4,10,"The letter ","was written","was wrote"," by hand.","그 편지는 손으로 쓰였다.","수동태는 be + 과거분사 written.","","C","c2u05B:C0"],[173,1,4,10,"He is ","interested","interesting"," in modern art.","그는 현대 미술에 관심이 있다.","be interested in은 ‘관심이 있다’.","","C","c2u05B:C1"],[174,1,4,10,"The hall was filled ","with","of"," people.","홀은 사람들로 가득했다.","be filled with가 맞는 표현.","","C","c2u05B:C2"],[175,1,4,9,"The bridge ","was","is"," repaired last month.","그 다리는 지난달 보수되었다.","last month가 있으므로 과거 수동태.","","R","u05:R0"],[176,1,4,9,"The novel ","was written","wrote"," by a teenager.","그 소설은 십 대가 썼다.","소설은 ‘쓰이는’ 대상이므로 was written.","","R","u05:R1"],[177,1,4,9,"The office ","is cleaned","cleans"," every evening.","사무실은 매일 저녁 청소된다.","사무실은 ‘청소되는’ 대상이므로 is cleaned.","","R","u05:R2"],[178,1,4,9,"We ","were","gave"," given a warm welcome.","우리는 따뜻한 환영을 받았다.","4형식 수동태 were given.","","R","u05:R3"],[179,1,4,9,"The city is ","much","very"," more crowded than before.","도시는 전보다 훨씬 붐빈다.","비교급 강조에는 much/far를 쓴다.","","FX","u05:FX0"],[180,1,4,9,"He is ","taller","more tall"," than any other player.","그는 다른 어떤 선수보다 키가 크다.","1음절은 -er.","","FX","u05:FX1"],[181,1,4,9,"This is the ","cheapest","most cheap"," option.","이것이 가장 저렴한 선택이다.","1음절은 -est.","","FX","u05:FX2"],[182,1,4,9,"She sings as ","well","better"," as her sister.","그녀는 언니만큼 노래를 잘한다.","원급 비교 as well as.","","FX","u05:FX3"],[183,1,4,9,"The film was ","far","very"," more exciting than the book.","그 영화는 책보다 훨씬 흥미진진했다.","비교급 강조는 far/much.","","FX","u05:FX4"],[184,1,4,9,"My bag is ","heavier","heavyer"," than yours.","내 가방이 네 것보다 무겁다.","y로 끝나면 i로 바꾸고 -er.","","FX","u05:FX5"],[185,1,4,9,"He is three times as ","tall","more"," as his son.","그는 아들의 세 배 키다.","배수는 as ~ as 사이에 원급.","","FX","u05:FX6"],[186,1,4,9,"The ","more","much"," I practice, the better I play.","연습할수록 더 잘한다.","the 비교급, the 비교급.","","FX","u05:FX7"],[187,2,5,11,"The ","excited","exciting"," children ran toward the stage.","들뜬 아이들이 무대 쪽으로 달려갔다.","아이가 흥분을 느끼는 쪽이므로 excited.","","E.A","c3u06A:EA0"],[188,2,5,11,"The results were ","disappointing","disappointed"," to the whole team.","그 결과는 팀 전체에 실망스러웠다.","결과가 실망을 주는 원인이므로 disappointing.","","E.A","c3u06A:EA1"],[189,2,5,11,"The ","fallen","falling"," leaves covered the path.","떨어진 낙엽이 길을 덮었다.","이미 떨어진 상태이므로 완료의 과거분사 fallen.","","E.A","c3u06A:EA2"],[190,2,5,11,"She sat by the ","flowing","flowed"," river and read a book.","그녀는 흐르는 강가에 앉아 책을 읽었다.","강이 흐르는 주체이므로 현재분사 flowing.","","E.A","c3u06A:EA3"],[191,2,5,12,"","Hearing","Heard"," the news, she burst into tears.","그 소식을 듣고 그녀는 울음을 터뜨렸다.","그녀가 듣는 주체이므로 현재분사 Hearing.","","E.A","c3u06B:EA0"],[192,2,5,12,"","Left","Leaving"," alone in the dark, the child began to cry.","어둠 속에 혼자 남겨져 그 아이는 울기 시작했다.","아이가 남겨지는 대상이므로 과거분사 Left.","","E.A","c3u06B:EA1"],[193,2,5,12,"","Having lost","Losing"," his wallet, he could not pay the bill.","지갑을 잃어버려 그는 계산할 수 없었다.","계산 전에 이미 잃어버린 일이므로 Having lost.","","E.A","c3u06B:EA2"],[194,2,5,12,"","Not knowing","Not known"," the answer, I kept silent.","답을 몰라서 나는 가만히 있었다.","내가 모르는 주체이고 부정은 분사 앞에 Not.","","E.A","c3u06B:EA3"],[195,2,5,13,"The ","wounded","wounding"," were taken to the nearest hospital.","부상자들은 가장 가까운 병원으로 옮겨졌다.","the wounded는 ‘부상자들’을 뜻하는 복수 명사.","","E.A","c3u06C:EA0"],[196,2,5,13,"The explanation was ","confusing","confused"," to everyone.","그 설명은 모두에게 혼란스러웠다.","설명이 혼란을 주는 원인이므로 confusing.","","E.A","c3u06C:EA1"],[197,2,5,13,"","Judging","Judged"," from his expression, he was angry.","표정으로 보아 그는 화가 나 있었다.","Judging from은 굳어진 분사구문.","","E.A","c3u06C:EA2"],[198,2,5,13,"","Strictly speaking","Strictly spoken",", that answer is not correct.","엄밀히 말하면 그 답은 맞지 않다.","speaking이 굳어진 관용 표현.","","E.A","c3u06C:EA3"],[199,2,5,11,"The lecture made the students ","sleepy","",".","그 강의는 학생들을 졸리게 했다.","make + 목적어 + 형용사 구조가 맞다.","","E.B.ok","c3u06A:EB0"],[200,2,5,11,"The ","surprising",""," news shocked everyone.","그 놀라운 소식은 모두를 충격에 빠뜨렸다.","소식이 놀라움을 주는 쪽이므로 surprising이 맞다.","","E.B.ok","c3u06A:EB1"],[201,2,5,11,"I found the door ","locked","locking"," when I arrived.","도착했을 때 나는 문이 잠겨 있는 것을 발견했다.","문은 잠기는 대상이므로 과거분사 locked.","","E.B","c3u06A:EB2"],[202,2,5,11,"The ","broken",""," window was replaced quickly.","깨진 창문은 곧 교체되었다.","창문이 깨진 대상이므로 broken이 맞다.","","E.B.ok","c3u06A:EB3"],[203,2,5,12,"","Seeing",""," the sign, we turned left.","그 표지판을 보고 우리는 좌회전했다.","우리가 보는 주체이므로 Seeing이 맞다.","","E.B.ok","c3u06B:EB0"],[204,2,5,12,"","Faced",""," with a hard choice, she asked for advice.","어려운 선택에 직면해 그녀는 조언을 구했다.","be faced with의 수동 의미로 Faced가 맞다.","","E.B.ok","c3u06B:EB1"],[205,2,5,12,"","Walking","Walked"," down the street, I saw a parade.","거리를 걸어가다가 나는 퍼레이드를 보았다.","내가 걷는 주체이므로 Walking.","","E.B","c3u06B:EB2"],[206,2,5,12,"","Having",""," finished the report, he went home.","보고서를 끝내고 그는 집으로 갔다.","완료 분사구문 Having finished가 맞다.","","E.B.ok","c3u06B:EB3"],[207,2,5,13,"The ","excited",""," fans waited for the singer.","들뜬 팬들이 가수를 기다렸다.","팬이 흥분을 느끼는 쪽이므로 excited가 맞다.","","E.B.ok","c3u06C:EB0"],[208,2,5,13,"The results were ","satisfying","",".","그 결과는 만족스러웠다.","결과가 만족을 주는 쪽이므로 satisfying.","","E.B.ok","c3u06C:EB1"],[209,2,5,13,"","Taking","Take"," a walk, she felt better.","산책을 하자 그녀는 기분이 나아졌다.","그녀가 걷는 주체이므로 Taking.","","E.B","c3u06C:EB2"],[210,2,5,13,"The ","tired",""," workers went home early.","지친 노동자들이 일찍 집으로 갔다.","노동자가 피로를 느끼는 쪽이므로 tired가 맞다.","","E.B.ok","c3u06C:EB3"],[211,2,5,11,"The ","confusing","confused"," instructions made me angry.","혼란스러운 설명서 때문에 나는 화가 났다.","설명서가 혼란을 유발하므로 confusing.","","C","c3u06A:C0"],[212,2,5,11,"I heard someone ","knocking","knocked"," on the door.","나는 누군가 문을 두드리는 소리를 들었다.","지각동사 뒤 진행의 현재분사.","","C","c3u06A:C1"],[213,2,5,11,"The ","tired","tiring"," hikers rested under a tree.","지친 등산객들이 나무 아래에서 쉬었다.","등산객이 피로를 느끼는 쪽이므로 tired.","","C","c3u06A:C2"],[214,2,5,12,"","Judging","Judge"," by her accent, she is not from here.","말투로 보아 그녀는 이곳 출신이 아니다.","Judging by는 굳어진 분사구문.","","C","c3u06B:C0"],[215,2,5,12,"","Exhausted","Exhausting"," after the race, he slept all afternoon.","경주 후 지쳐서 그는 오후 내내 잤다.","그가 피로를 느끼는 쪽이므로 Exhausted.","","C","c3u06B:C1"],[216,2,5,12,"","Having","Have"," seen the film twice, she knew the ending.","그 영화를 두 번 봤기 때문에 그녀는 결말을 알고 있었다.","완료 분사구문 Having seen.","","C","c3u06B:C2"],[217,2,5,13,"","Surprisingly","Surprising",", nobody was hurt.","놀랍게도 아무도 다치지 않았다.","문장 전체를 수식하는 부사.","","C","c3u06C:C0"],[218,2,5,13,"The ","bored","boring"," students fell asleep.","지루해진 학생들은 잠들었다.","학생이 지루함을 느끼는 쪽이므로 bored.","","C","c3u06C:C1"],[219,2,5,13,"","Given","Giving"," the weather, the match was canceled.","날씨를 고려해 경기는 취소되었다.","given은 ‘~을 고려하면’의 굳어진 표현.","","C","c3u06C:C2"],[220,2,5,11,"The ","amazed","amazing"," audience clapped for ten minutes.","감탄한 관객이 10분 동안 박수를 쳤다.","관객이 감탄을 느끼는 쪽이므로 amazed.","","R","u06:R0"],[221,2,5,11,"","Walking","Walked"," along the beach, we found a message in a bottle.","해변을 걷다가 우리는 병 속의 편지를 발견했다.","우리가 걷는 주체이므로 Walking.","","R","u06:R1"],[222,2,5,11,"The ","fallen","falling"," tree blocked the road.","쓰러진 나무가 길을 막았다.","이미 쓰러진 상태이므로 과거분사 fallen.","","R","u06:R2"],[223,2,5,11,"","Having","Have"," finished the exam, she left the room.","시험을 끝내고 그녀는 교실을 나갔다.","완료 분사구문은 Having finished.","","R","u06:R3"],[224,2,5,11,"","Surprised","Surprising"," by the result, the coach hugged his players.","결과에 놀란 코치는 선수들을 안았다.","코치가 놀람을 느끼는 쪽이므로 Surprised.","","CH","ch3:CH0"],[225,2,5,11,"She is used to ","working","work"," late.","그녀는 늦게까지 일하는 데 익숙하다.","be used to -ing.","","CH","ch3:CH1"],[226,2,5,11,"The teacher made us ","repeat","repeating"," the sentence.","선생님은 우리에게 그 문장을 반복하게 했다.","사역동사 make + 동사원형.","","CH","ch3:CH2"],[227,2,5,11,"I remember ","locking","to lock"," the door this morning.","나는 오늘 아침 문을 잠근 것이 기억난다.","이미 한 일은 remember -ing.","","CH","ch3:CH3"],[228,2,5,11,"","Although","Despite"," he was tired, he finished the work.","피곤했지만 그는 일을 끝냈다.","절을 이끄는 양보 접속사.","","FX","u06:FX0"],[229,2,5,11,"She was ","so","such"," kind that everyone liked her.","그녀는 너무 친절해서 모두가 좋아했다.","형용사 kind 앞에는 so.","","FX","u06:FX1"],[230,2,5,11,"The room was small, ","but","and"," it was comfortable.","그 방은 작지만 편안했다.","대조의 but.","","FX","u06:FX2"],[231,2,5,11,"Either the players or the coach ","was","were"," responsible.","선수들이나 코치 중 하나가 책임이 있었다.","or 뒤 주어에 동사를 맞춘다.","","FX","u06:FX3"],[232,2,5,11,"","Despite","Although"," the rain, we went hiking.","비에도 불구하고 우리는 등산을 갔다.","명사구 앞에는 전치사 Despite.","","FX","u06:FX4"],[233,2,5,11,"I will call you ","when","while"," I get home.","집에 도착하면 전화할게.","시간의 when이 자연스럽다.","","FX","u06:FX5"],[234,2,5,11,"Not only the walls but also the ceiling ","was","were"," painted.","벽뿐 아니라 천장도 칠해졌다.","but also 뒤 주어 the ceiling에 일치.","","FX","u06:FX6"],[235,2,5,11,"She left early ","to","for"," catch the train.","그녀는 기차를 타려고 일찍 떠났다.","목적은 to부정사로 나타낸다.","","FX","u06:FX7"],[236,2,6,14,"I need something ","to drink","drinking",".","나는 마실 것이 필요하다.","something을 수식하는 형용사적 용법 to drink.","","E.A","c3u07A:EA1"],[237,2,6,14,"She woke up early ","to catch","catching"," the first train.","그녀는 첫차를 잡으려고 일찍 일어났다.","목적을 나타내는 부사적 용법.","","E.A","c3u07A:EA2"],[238,2,6,14,"He was happy ","to hear","hearing"," the news.","그는 그 소식을 듣고 기뻤다.","감정의 원인을 나타내는 to hear.","","E.A","c3u07A:EA3"],[239,2,6,15,"The manager made him ","apologize","to apologize"," to the customer.","매니저는 그에게 고객에게 사과하게 했다.","사역동사 make + 동사원형.","","E.A","c3u07B:EA0"],[240,2,6,15,"We heard the birds ","sing","to sing"," in the garden.","우리는 새들이 정원에서 노래하는 것을 들었다.","지각동사 hear + 동사원형.","","E.A","c3u07B:EA1"],[241,2,6,15,"She had the mechanic ","check","to check"," the brakes.","그녀는 정비사에게 브레이크를 점검하게 했다.","사역동사 have + 동사원형.","","E.A","c3u07B:EA2"],[242,2,6,15,"Let me ","help","to help"," you with that box.","내가 그 상자 옮기는 것을 돕게 해 줘.","사역동사 let + 동사원형.","","E.A","c3u07B:EA3"],[243,2,6,14,"I forgot ","how to",""," spell the word.","나는 그 단어 철자를 어떻게 쓰는지 잊었다.","의문사 + to부정사가 맞다.","","E.B.ok","c3u07A:EB0"],[244,2,6,14,"The box is too heavy ","to lift","",".","그 상자는 들기에는 너무 무겁다.","too ~ to 구문이 맞다.","","E.B.ok","c3u07A:EB1"],[245,2,6,14,"She has no one ","to talk to","to talk",".","그녀는 이야기할 사람이 없다.","talk 뒤에 전치사 to가 필요하다.","","E.B","c3u07A:EB2"],[246,2,6,14,"We are glad ","to",""," see you again.","다시 만나서 기쁩니다.","감정의 원인 to see가 맞다.","","E.B.ok","c3u07A:EB3"],[247,2,6,15,"You had better ","take",""," an umbrella.","우산을 챙기는 편이 좋겠다.","had better + 동사원형이 맞다.","","E.B.ok","c3u07B:EB0"],[248,2,6,15,"I would rather ","stay",""," home tonight.","나는 오늘 밤 집에 있겠다.","would rather + 동사원형이 맞다.","","E.B.ok","c3u07B:EB1"],[249,2,6,15,"The film made me ","cry","to cry",".","그 영화는 나를 울게 했다.","사역동사 make + 동사원형 cry.","","E.B","c3u07B:EB2"],[250,2,6,15,"He did nothing but ","watch",""," TV.","그는 TV만 봤다.","do nothing but + 동사원형이 맞다.","","E.B.ok","c3u07B:EB3"],[251,2,6,14,"The question was easy ","to answer","answering",".","그 질문은 대답하기 쉬웠다.","easy to answer 구문.","","C","c3u07A:C0"],[252,2,6,14,"He went to the store ","to buy","buying"," milk.","그는 우유를 사러 가게에 갔다.","목적의 to부정사.","","C","c3u07A:C1"],[253,2,6,14,"I could not decide ","what to","what"," do next.","나는 다음에 무엇을 할지 결정하지 못했다.","의문사 + to부정사.","","C","c3u07A:C2"],[254,2,6,15,"The joke made everyone ","laugh","laughing",".","그 농담은 모두를 웃게 했다.","사역동사 make + 동사원형.","","C","c3u07B:C0"],[255,2,6,15,"I watched him ","cross","to cross"," the street.","나는 그가 길을 건너는 것을 보았다.","지각동사 watch + 동사원형.","","C","c3u07B:C1"],[256,2,6,15,"You would rather ","rest","to rest"," today.","너는 오늘 쉬는 편이 좋겠다.","would rather + 동사원형.","","C","c3u07B:C2"],[257,2,6,14,"My plan is ","to study","studying"," design in Italy.","내 계획은 이탈리아에서 디자인을 공부하는 것이다.","보어 자리에 to study가 자연스럽다.","","R","u07:R0"],[258,2,6,14,"She has three reports ","to write","writing"," by Friday.","그녀는 금요일까지 쓸 보고서가 세 개 있다.","명사를 수식하는 형용사적 to write.","","R","u07:R1"],[259,2,6,14,"He woke up early ","to catch","catching"," the bus.","그는 버스를 잡으려고 일찍 일어났다.","목적을 나타내는 부사적 용법.","","R","u07:R2"],[260,2,6,14,"I do not know ","how to","how"," fix this.","나는 이것을 어떻게 고칠지 모른다.","의문사 + to부정사가 맞다.","","R","u07:R3"],[261,2,6,14,"The people ","who","which"," live here are kind.","여기 사는 사람들은 친절하다.","사람 선행사 who.","","FX","u07:FX0"],[262,2,6,14,"The town ","where","which"," I grew up is small.","내가 자란 마을은 작다.","완전한 절이므로 관계부사 where.","","FX","u07:FX1"],[263,2,6,14,"This is the moment ","when","which"," we won.","이것은 우리가 이긴 순간이다.","시간 선행사 + 완전한 절 → when.","","FX","u07:FX2"],[264,2,6,14,"The students ","who","which"," were late apologized.","지각한 학생들이 사과했다.","선행사 students에 일치.","","FX","u07:FX3"],[265,2,6,14,"He failed, ","which","that"," surprised everyone.","그는 실패했고 그것이 모두를 놀라게 했다.","계속적 용법에는 which.","","FX","u07:FX4"],[266,2,6,14,"The tool ","with which","which"," he fixed the car was old.","그가 차를 고친 공구는 낡았다.","fix with의 전치사가 필요하다.","","FX","u07:FX5"],[267,2,6,14,"This is the pen ","which","who"," I lost.","이것은 내가 잃어버린 펜이다.","사물 선행사 which.","","FX","u07:FX6"],[268,2,6,14,"The teacher ","who","whose"," taught us retired.","우리를 가르친 선생님이 은퇴했다.","주격 who.","","FX","u07:FX7"],[269,2,7,16,"","Reading","Read"," before bed helps me relax.","잠들기 전 독서는 나를 편안하게 해 준다.","주어 자리에는 동명사 Reading.","","E.A","c3u08A:EA0"],[270,2,7,16,"She suggested ","taking","to take"," a short break.","그녀는 잠깐 쉬자고 제안했다.","suggest는 목적어로 동명사를 취한다.","","E.A","c3u08A:EA1"],[271,2,7,16,"I am used to ","waking","wake"," up early.","나는 일찍 일어나는 데 익숙하다.","be used to의 to는 전치사이므로 동명사.","","E.A","c3u08A:EA2"],[272,2,7,16,"Thank you for ","helping","help"," us yesterday.","어제 도와주셔서 감사합니다.","전치사 for 뒤에는 동명사.","","E.A","c3u08A:EA3"],[273,2,7,17,"I could not help ","smiling","smile"," at the photo.","그 사진을 보고 웃지 않을 수 없었다.","cannot help -ing 관용 표현.","","E.A","c3u08B:EA0"],[274,2,7,17,"Do you feel like ","going","to go"," for a walk?","산책하고 싶니?","feel like + 동명사.","","E.A","c3u08B:EA1"],[275,2,7,17,"The book is worth ","reading","to read"," twice.","그 책은 두 번 읽을 가치가 있다.","be worth -ing.","","E.A","c3u08B:EA2"],[276,2,7,17,"She had difficulty ","finding","to find"," the address.","그녀는 주소를 찾는 데 어려움을 겪었다.","have difficulty (in) -ing.","","E.A","c3u08B:EA3"],[277,2,7,16,"He is afraid of ","flying","",".","그는 비행기를 타는 것을 두려워한다.","전치사 of 뒤 동명사가 맞다.","","E.B.ok","c3u08A:EB0"],[278,2,7,16,"","Playing",""," chess improves concentration.","체스를 두는 것은 집중력을 높인다.","동명사 주어가 맞다.","","E.B.ok","c3u08A:EB1"],[279,2,7,16,"They insisted on ","paying","to pay"," the bill.","그들은 계산을 하겠다고 우겼다.","전치사 on 뒤에는 동명사 paying.","","E.B","c3u08A:EB2"],[280,2,7,16,"I enjoy ","cooking",""," on weekends.","나는 주말에 요리하는 것을 즐긴다.","enjoy + 동명사가 맞다.","","E.B.ok","c3u08A:EB3"],[281,2,7,17,"We spent the afternoon ","cleaning",""," the garage.","우리는 오후 내내 차고를 청소했다.","spend 시간 -ing가 맞다.","","E.B.ok","c3u08B:EB0"],[282,2,7,17,"It is no use ","complaining",""," now.","지금 불평해 봐야 소용없다.","it is no use -ing가 맞다.","","E.B.ok","c3u08B:EB1"],[283,2,7,17,"I am looking forward to ","meeting","meet"," you.","만나기를 기대하고 있습니다.","to는 전치사이므로 meeting.","","E.B","c3u08B:EB2"],[284,2,7,17,"He cannot help ","thinking","to think"," about it.","그는 그것을 생각하지 않을 수 없다.","cannot help -ing가 맞다.","","E.B","c3u08B:EB3"],[285,2,7,16,"She is interested in ","learning","learn"," Japanese.","그녀는 일본어 배우기에 관심이 있다.","전치사 in 뒤에는 동명사.","","C","c3u08A:C0"],[286,2,7,16,"","Walking","Walk"," in the rain is romantic.","비를 맞으며 걷는 것은 낭만적이다.","주어 자리의 동명사 Walking.","","C","c3u08A:C1"],[287,2,7,16,"I do not mind ","waiting","to wait"," here.","나는 여기서 기다려도 괜찮다.","mind + 동명사.","","C","c3u08A:C2"],[288,2,7,17,"I am used to ","working","work"," night shifts.","나는 야간 근무에 익숙하다.","be used to의 to는 전치사.","","C","c3u08B:C0"],[289,2,7,17,"The film is worth ","watching","to watch",".","그 영화는 볼 가치가 있다.","be worth -ing.","","C","c3u08B:C1"],[290,2,7,17,"She spent two hours ","cooking","to cook",".","그녀는 두 시간 동안 요리했다.","spend 시간 -ing.","","C","c3u08B:C2"],[291,2,7,16,"","Swimming","Swim"," in cold water is dangerous.","찬물에서 수영하는 것은 위험하다.","주어 자리에는 동명사 Swimming.","","R","u08:R0"],[292,2,7,16,"She avoids ","drinking","to drink"," coffee at night.","그녀는 밤에 커피 마시는 것을 피한다.","avoid + 동명사.","","R","u08:R1"],[293,2,7,16,"I am good at ","fixing","fix"," bicycles.","나는 자전거 고치기를 잘한다.","전치사 at 뒤에는 동명사.","","R","u08:R2"],[294,2,7,16,"He suggested ","taking","to take"," the train.","그는 기차를 타자고 제안했다.","suggest + 동명사.","","R","u08:R3"],[295,2,7,16,"I have a lot of homework ","to do","doing"," tonight.","오늘 밤 할 숙제가 많다.","명사를 수식하는 to부정사.","","FX","u08:FX0"],[296,2,7,16,"She is too tired ","to go","going"," out.","그녀는 나갈 수 없을 만큼 피곤하다.","too ~ to부정사.","","FX","u08:FX1"],[297,2,7,16,"He promised ","to come","coming"," back soon.","그는 곧 돌아오겠다고 약속했다.","promise + to부정사.","","FX","u08:FX2"],[298,2,7,16,"I would rather ","walk","to walk"," than drive.","나는 운전보다 걷는 편이 낫다.","would rather + 동사원형.","","FX","u08:FX3"],[299,2,7,16,"They made him ","sign","to sign"," the contract.","그들은 그에게 계약서에 서명하게 했다.","사역동사 make + 동사원형.","","FX","u08:FX4"],[300,2,7,16,"The question is difficult ","to answer","answering",".","그 질문은 답하기 어렵다.","difficult to answer 구문.","","FX","u08:FX5"],[301,2,7,16,"She has no time ","to rest","resting",".","그녀는 쉴 시간이 없다.","명사를 수식하는 to부정사.","","FX","u08:FX6"],[302,2,7,16,"We saw him ","leave","to leave"," the building.","우리는 그가 건물을 나가는 것을 보았다.","지각동사 see + 동사원형.","","FX","u08:FX7"],[303,2,8,18,"She practices ","playing","to play"," the violin every day.","그녀는 매일 바이올린 연습을 한다.","practice는 동명사를 취한다.","","E.A","c3u09A:EA0"],[304,2,8,18,"We hope ","to visit","visiting"," the island next summer.","우리는 내년 여름 그 섬을 방문하기를 바란다.","hope는 to부정사를 취한다.","","E.A","c3u09A:EA1"],[305,2,8,18,"He refused ","to answer","answering"," the question.","그는 그 질문에 답하기를 거부했다.","refuse는 to부정사를 취한다.","","E.A","c3u09A:EA2"],[306,2,8,18,"They consider ","moving","to move"," to another city.","그들은 다른 도시로 이사하는 것을 고려한다.","consider는 동명사를 취한다.","","E.A","c3u09A:EA3"],[307,2,8,19,"I regret ","telling","to tell"," him the truth.","나는 그에게 진실을 말한 것을 후회한다.","이미 한 일에 대한 후회는 regret -ing.","","E.A","c3u09B:EA0"],[308,2,8,19,"Remember ","to call","calling"," your mother tonight.","오늘 밤 어머니께 전화하는 것을 잊지 마라.","앞으로 할 일은 remember to부정사.","","E.A","c3u09B:EA1"],[309,2,8,19,"He tried ","restarting","to restart"," the computer.","그는 컴퓨터를 다시 켜 보았다.","시험 삼아 해 본 일은 try -ing.","","E.A","c3u09B:EA2"],[310,2,8,19,"She stopped ","to rest","resting"," after two hours of work.","그녀는 두 시간 일한 뒤 쉬려고 멈췄다.","~하려고 멈춘 것은 stop to부정사.","","E.A","c3u09B:EA3"],[311,2,8,18,"I enjoy ","playing",""," board games.","나는 보드게임을 즐긴다.","enjoy + 동명사가 맞다.","","E.B.ok","c3u09A:EB0"],[312,2,8,18,"She promised ","to help",""," me.","그녀는 나를 돕겠다고 약속했다.","promise + to부정사가 맞다.","","E.B.ok","c3u09A:EB1"],[313,2,8,18,"I would like ","to join","joining"," the team.","나는 그 팀에 들어가고 싶다.","would like 뒤에는 to부정사.","","E.B","c3u09A:EB2"],[314,2,8,18,"He finished ","writing","to write"," the report.","그는 보고서 쓰기를 끝냈다.","finish + 동명사.","","E.B","c3u09A:EB3"],[315,2,8,19,"I forgot ","to bring",""," my wallet.","나는 지갑 가져오는 것을 잊었다.","앞으로 할 일을 잊은 것은 forget to부정사가 맞다.","","E.B.ok","c3u09B:EB0"],[316,2,8,19,"He stopped ","drinking",""," last year.","그는 작년에 술을 끊었다.","stop -ing는 ‘끊다’가 맞다.","","E.B.ok","c3u09B:EB1"],[317,2,8,19,"I remember ","meeting","to meet"," her at the party.","나는 파티에서 그녀를 만난 것을 기억한다.","이미 한 일은 remember -ing.","","E.B","c3u09B:EB2"],[318,2,8,19,"She tried ","to open",""," the jar with a knife.","그녀는 칼로 병을 열려고 애썼다.","노력은 try to부정사가 맞다.","","E.B.ok","c3u09B:EB3"],[319,2,8,18,"I avoid ","driving","to drive"," at night.","나는 밤 운전을 피한다.","avoid + 동명사.","","C","c3u09A:C0"],[320,2,8,18,"They plan ","to visit","visiting"," the factory.","그들은 공장을 방문할 계획이다.","plan + to부정사.","","C","c3u09A:C1"],[321,2,8,18,"She suggested ","meeting","to meet"," earlier.","그녀는 더 일찍 만나자고 제안했다.","suggest + 동명사.","","C","c3u09A:C2"],[322,2,8,19,"I regret ","leaving","to leave"," the party early.","나는 파티에서 일찍 나온 것을 후회한다.","이미 한 일은 regret -ing.","","C","c3u09B:C0"],[323,2,8,19,"He stopped ","eating","to eat"," junk food.","그는 정크푸드를 먹는 것을 그만두었다.","stop -ing는 ‘그만두다’.","","C","c3u09B:C1"],[324,2,8,19,"Try ","adding","to add"," more salt to the soup.","수프에 소금을 더 넣어 봐.","시험 삼아 해 보는 것은 try -ing.","","C","c3u09B:C2"],[325,2,8,18,"They decided ","to cancel","canceling"," the trip.","그들은 여행을 취소하기로 결정했다.","decide + to부정사.","","R","u09:R0"],[326,2,8,18,"He finished ","writing","to write"," the email.","그는 이메일 쓰기를 마쳤다.","finish + 동명사.","","R","u09:R1"],[327,2,8,18,"I hope ","to see","seeing"," you soon.","나는 곧 너를 보기를 바란다.","hope + to부정사.","","R","u09:R2"],[328,2,8,18,"She practices ","speaking","to speak"," English daily.","그녀는 매일 영어 말하기를 연습한다.","practice + 동명사.","","R","u09:R3"],[329,2,8,18,"She is good at ","singing","sing",".","그녀는 노래를 잘한다.","전치사 at 뒤에는 동명사.","","FX","u09:FX0"],[330,2,8,18,"","Reading","Read"," in bed hurts your eyes.","침대에서 책 읽는 것은 눈에 나쁘다.","주어 자리에는 동명사.","","FX","u09:FX1"],[331,2,8,18,"I enjoy ","walking","to walk"," in the rain.","나는 비 오는 날 걷는 것을 즐긴다.","enjoy + 동명사.","","FX","u09:FX2"],[332,2,8,18,"He insisted on ","paying","to pay",".","그는 계산하겠다고 우겼다.","전치사 on 뒤에는 동명사.","","FX","u09:FX3"],[333,2,8,18,"The film is worth ","seeing","to see",".","그 영화는 볼 가치가 있다.","be worth -ing.","","FX","u09:FX4"],[334,2,8,18,"There is no use ","worrying","to worry",".","걱정해 봐야 소용없다.","it is no use -ing.","","FX","u09:FX5"],[335,2,8,18,"She has trouble ","sleeping","to sleep",".","그녀는 잠드는 데 어려움이 있다.","have trouble -ing.","","FX","u09:FX6"],[336,2,8,18,"I forgot ","to lock","locking"," the door yesterday.","나는 어제 문을 잠그는 것을 잊었다.","앞으로 할 일은 forget to부정사.","","FX","u09:FX7"],[337,3,9,20,"The soup tastes ","delicious","deliciously",".","그 수프는 맛이 좋다.","감각동사 taste 뒤에는 형용사 delicious.","","E.A","c4u10A:EA0"],[338,3,9,20,"He speaks English very ","fluently","fluent",".","그는 영어를 아주 유창하게 한다.","동사 speaks를 꾸미므로 부사 fluently.","","E.A","c4u10A:EA1"],[339,3,9,20,"This is an ","interesting","interestingly"," book.","이것은 흥미로운 책이다.","명사 book을 꾸미므로 형용사 interesting.","","E.A","c4u10A:EA2"],[340,3,9,20,"The music sounds too ","loud","loudly",".","그 음악은 너무 크게 들린다.","감각동사 sound 뒤에는 형용사 loud.","","E.A","c4u10A:EA3"],[341,3,9,21,"There are ","few","a few"," chairs in the room.","방에 의자가 거의 없다.","‘거의 없는’은 few. (a few는 ‘약간 있다’)","","E.A","c4u10B:EA0"],[342,3,9,21,"We have ","little","a little"," time before the train.","기차까지 시간이 거의 없다.","‘거의 없는’은 little.","","E.A","c4u10B:EA1"],[343,3,9,21,"The old man gave us a ","friendly","friendlily"," greeting.","그 노인은 우리에게 다정하게 인사했다.","-ly로 끝나지만 형용사 friendly가 명사를 꾸민다.","","E.A","c4u10B:EA2"],[344,3,9,21,"The box is ","big enough","enough big"," to hold the books.","그 상자는 책을 담기에 충분히 크다.","enough는 형용사 뒤에 온다.","","E.A","c4u10B:EA3"],[345,3,9,20,"She always ","keeps",""," her promise.","그녀는 항상 약속을 지킨다.","빈도부사 always는 일반동사 앞에 온다.","","E.B.ok","c4u10A:EB0"],[346,3,9,20,"The train arrived ","late",""," again.","기차가 또 늦게 도착했다.","‘늦게’는 late가 맞다.","","E.B.ok","c4u10A:EB1"],[347,3,9,20,"He works ","hard","hardly"," every day.","그는 매일 열심히 일한다.","‘열심히’는 hard로 고친다.","","E.B","c4u10A:EB2"],[348,3,9,20,"I have not seen him ","lately","late",".","나는 최근에 그를 보지 못했다.","‘최근에’는 lately.","","E.B","c4u10A:EB3"],[349,3,9,21,"Only a few students ","attended",""," the lecture.","겨우 몇 명의 학생만 강의에 참석했다.","a few + 복수명사는 맞다.","","E.B.ok","c4u10B:EB0"],[350,3,9,21,"The soup is hot ","enough","",".","그 수프는 충분히 뜨겁다.","형용사 뒤 enough가 맞다.","","E.B.ok","c4u10B:EB1"],[351,3,9,21,"She has very ","little","few"," money.","그녀는 돈이 거의 없다.","money는 셀 수 없으므로 little.","","E.B","c4u10B:EB2"],[352,3,9,21,"He spoke to us ","in a friendly way","friendly",".","그는 우리에게 친근하게 말했다.","friendly는 형용사라 부사 자리에 쓸 수 없다.","","E.B","c4u10B:EB3"],[353,3,9,20,"The cake smells ","sweet","sweetly",".","그 케이크는 달콤한 냄새가 난다.","감각동사 smell 뒤에는 형용사.","","C","c4u10A:C0"],[354,3,9,20,"He answered the question ","correctly","correct",".","그는 그 질문에 정확히 답했다.","동사를 꾸미므로 부사.","","C","c4u10A:C1"],[355,3,9,20,"She is a ","beautiful","beautifully"," singer.","그녀는 아름다운 목소리의 가수다.","명사 singer를 꾸미므로 형용사.","","C","c4u10A:C2"],[356,3,9,21,"This coffee is too ","strong","strongly"," for me.","이 커피는 나에게 너무 진하다.","be동사 뒤 보어는 형용사.","","C","c4u10B:C0"],[357,3,9,21,"The children played ","happily","happy"," outside.","아이들은 밖에서 즐겁게 놀았다.","동사를 꾸미므로 부사.","","C","c4u10B:C1"],[358,3,9,21,"We had ","little","few"," rain this summer.","올여름에는 비가 거의 오지 않았다.","rain은 셀 수 없으므로 little.","","C","c4u10B:C2"],[359,3,9,20,"The flowers in the garden smell ","sweet","sweetly",".","정원의 꽃은 달콤한 냄새가 난다.","감각동사 smell 뒤에는 형용사.","","R","u10:R0"],[360,3,9,20,"He answered all the questions ","correctly","correct",".","그는 모든 질문에 정확하게 답했다.","동사를 꾸미므로 부사 correctly.","","R","u10:R1"],[361,3,9,20,"She is a ","friendly","friendlily"," neighbor.","그녀는 다정한 이웃이다.","-ly로 끝나지만 형용사 friendly.","","R","u10:R2"],[362,3,9,20,"There is ","little","few"," sugar left in the jar.","병에 설탕이 거의 남아 있지 않다.","sugar는 셀 수 없으므로 little.","","R","u10:R3"],[363,3,9,20,"The lake looks ","calm","calmly"," in the morning light.","그 호수는 아침 햇빛 속에서 잔잔해 보인다.","감각동사 look 뒤 형용사 calm.","","CH","ch4:CH0"],[364,3,9,20,"She is the ","most talented","talentest"," musician in our school.","그녀는 우리 학교에서 가장 재능 있는 음악가다.","3음절 이상은 most.","","CH","ch4:CH1"],[365,3,9,20,"There is ","little","few"," time to prepare.","준비할 시간이 거의 없다.","time은 셀 수 없으므로 little.","","CH","ch4:CH2"],[366,3,9,20,"This path is ","shorter","more short"," than the main road.","이 길은 큰길보다 짧다.","1음절은 -er.","","CH","ch4:CH3"],[367,3,9,20,"I enjoy ","cooking","to cook"," for friends.","나는 친구들을 위해 요리하는 것을 즐긴다.","enjoy + 동명사.","","FX","u10:FX0"],[368,3,9,20,"He kept ","talking","to talk"," during the film.","그는 영화 내내 말을 계속했다.","keep + 동명사.","","FX","u10:FX1"],[369,3,9,20,"We hope ","to see","seeing"," you again.","다시 만나기를 바랍니다.","hope + to부정사.","","FX","u10:FX2"],[370,3,9,20,"She suggested ","going","to go"," by taxi.","그녀는 택시로 가자고 제안했다.","suggest + 동명사.","","FX","u10:FX3"],[371,3,9,20,"I would like ","to join","joining"," the club.","나는 동아리에 가입하고 싶다.","would like + to부정사.","","FX","u10:FX4"],[372,3,9,20,"He avoided ","meeting","to meet"," his boss.","그는 상사를 만나는 것을 피했다.","avoid + 동명사.","","FX","u10:FX5"],[373,3,9,20,"They finished ","painting","to paint"," the wall.","그들은 벽 칠을 끝냈다.","finish + 동명사.","","FX","u10:FX6"],[374,3,9,20,"I decided ","to take","taking"," a break.","나는 쉬기로 결정했다.","decide + to부정사.","","FX","u10:FX7"],[375,3,10,22,"This bag is ","heavier","more heavy"," than mine.","이 가방은 내 것보다 무겁다.","2음절 형용사 heavy는 heavier.","","E.A","c4u11A:EA0"],[376,3,10,22,"She is the ","most careful","carefulest"," driver I know.","그녀는 내가 아는 가장 신중한 운전자다.","3음절 이상은 most careful.","","E.A","c4u11A:EA1"],[377,3,10,22,"My score was ","worse","baddest"," than last time.","내 점수는 지난번보다 나빴다.","bad의 비교급은 worse.","","E.A","c4u11A:EA2"],[378,3,10,22,"This is the ","least","less"," expensive option.","이것이 가장 저렴한 선택이다.","최상급은 the least expensive.","","E.A","c4u11A:EA3"],[379,3,10,23,"The ","more","most"," you read, the more you know.","많이 읽을수록 더 많이 안다.","the 비교급, the 비교급 구문.","","E.A","c4u11B:EA0"],[380,3,10,23,"This bag is ","much","very"," heavier than that one.","이 가방은 저것보다 훨씬 무겁다.","비교급 강조는 much.","","E.A","c4u11B:EA1"],[381,3,10,23,"He runs ","twice","two times"," as fast as his brother.","그는 형보다 두 배 빨리 달린다.","배수는 twice as ~ as.","","E.A","c4u11B:EA2"],[382,3,10,23,"The ","sooner","soon"," we start, the better.","시작할수록 좋다.","the 비교급 구문에서 sooner.","","E.A","c4u11B:EA3"],[383,3,10,24,"He is as ","tall","taller"," as his father.","그는 아버지 만큼 키가 크다.","원급 비교 as tall as.","","E.A","c4u11C:EA0"],[384,3,10,24,"Please reply as soon ","as","so"," possible.","가능한 한 빨리 답장해 주세요.","as soon as가 맞는 표현.","","E.A","c4u11C:EA1"],[385,3,10,24,"This box is not as ","heavy","heavier"," as it looks.","이 상자는 보이는 것만큼 무겁지 않다.","not as heavy as.","","E.A","c4u11C:EA2"],[386,3,10,24,"She speaks as ","clearly","clear"," as a news anchor.","그녀는 뉴스 진행자만큼 또렷하게 말한다.","동사를 꾸미므로 부사 clearly.","","E.A","c4u11C:EA3"],[387,3,10,22,"The weather today is ","better",""," than yesterday.","오늘 날씨가 어제보다 좋다.","good의 비교급 better가 맞다.","","E.B.ok","c4u11A:EB0"],[388,3,10,22,"The city is ","more",""," crowded than before.","도시는 전보다 더 붐빈다.","2음절 crowded는 more crowded가 맞다.","","E.B.ok","c4u11A:EB1"],[389,3,10,22,"His English is ","better","more good"," than mine.","그의 영어는 내 것보다 낫다.","good의 비교급은 better.","","E.B","c4u11A:EB2"],[390,3,10,22,"She runs ","faster",""," than any other girl.","그녀는 다른 어떤 소녀보다 빨리 달린다.","any other + 단수명사가 맞다.","","E.B.ok","c4u11A:EB3"],[391,3,10,23,"The more careful you are, ","the",""," fewer mistakes you make.","조심할수록 실수가 적다.","the 비교급, the 비교급이 맞다.","","E.B.ok","c4u11B:EB0"],[392,3,10,23,"She is ","far",""," more patient than I am.","그녀는 나보다 훨씬 인내심이 강하다.","far로 비교급을 강조할 수 있다.","","E.B.ok","c4u11B:EB1"],[393,3,10,23,"This book is ","much","very"," more useful than that one.","이 책은 저 책보다 훨씬 유용하다.","비교급 강조에는 very를 쓰지 않는다.","","E.B","c4u11B:EB2"],[394,3,10,23,"He earns three times as much ","as","than"," I do.","그는 내가 버는 것의 세 배를 번다.","배수는 as ~ as 구문.","","E.B","c4u11B:EB3"],[395,3,10,24,"As far ","as",""," I know, the store is closed.","내가 아는 한 그 가게는 문을 닫았다.","as far as가 맞는 관용 표현.","","E.B.ok","c4u11C:EB0"],[396,3,10,24,"He earns as ","much",""," as his wife.","그는 아내만큼 많이 번다.","as much as가 맞다.","","E.B.ok","c4u11C:EB1"],[397,3,10,24,"The film was not as ","interesting","more"," as the book.","그 영화는 책만큼 흥미롭지 않았다.","원급 비교는 as ~ as.","","E.B","c4u11C:EB2"],[398,3,10,24,"She left as soon ","as","than"," the meeting ended.","회의가 끝나자마자 그녀는 떠났다.","as soon as가 맞다.","","E.B","c4u11C:EB3"],[399,3,10,22,"This problem is ","more difficult","difficulter"," than the last one.","이 문제는 지난 문제보다 어렵다.","3음절 이상은 more.","","C","c4u11A:C0"],[400,3,10,22,"The traffic is ","worse","bad"," than yesterday.","교통이 어제보다 나쁘다.","bad의 비교급 worse.","","C","c4u11A:C1"],[401,3,10,22,"She is the ","tallest","most tall"," in her class.","그녀는 반에서 가장 키가 크다.","1음절은 -est.","","C","c4u11A:C2"],[402,3,10,23,"The ","more","much"," I learn, the more I want to know.","배울수록 더 알고 싶다.","the 비교급, the 비교급.","","C","c4u11B:C0"],[403,3,10,23,"Her voice is ","much","very"," softer than mine.","그녀의 목소리는 내 것보다 훨씬 부드럽다.","비교급 강조는 much.","","C","c4u11B:C1"],[404,3,10,23,"This road is twice as ","long","length"," as that one.","이 길은 저 길의 두 배 길다.","as ~ as 사이에는 형용사.","","C","c4u11B:C2"],[405,3,10,24,"He is as ","strong","strongly"," as an ox.","그는 소만큼 힘이 세다.","be동사 뒤 보어는 형용사.","","C","c4u11C:C0"],[406,3,10,24,"This car is not so ","fast","faster"," as that one.","이 차는 저 차만큼 빠르지 않다.","so ~ as 사이에는 원급.","","C","c4u11C:C1"],[407,3,10,24,"As long ","as","than"," you are here, I feel safe.","네가 있는 한 나는 안전하다.","as long as가 맞는 표현.","","C","c4u11C:C2"],[408,3,10,22,"This street is ","narrower","more narrow"," than the next one.","이 길은 옆길보다 좁다.","2음절 이하 형용사는 -er.","","R","u11:R0"],[409,3,10,22,"She is the ","most patient","patientest"," teacher here.","그녀는 이곳에서 가장 인내심 있는 선생님이다.","3음절 이상은 most.","","R","u11:R1"],[410,3,10,22,"My new phone is ","much","very"," faster than the old one.","내 새 휴대폰은 예전 것보다 훨씬 빠르다.","비교급 강조는 much.","","R","u11:R2"],[411,3,10,22,"The ","more","most"," you save, the safer you are.","많이 저축할수록 더 안전하다.","the 비교급, the 비교급 구문.","","R","u11:R3"],[412,3,10,22,"The soup ","smells","smells to be"," strange.","그 수프는 이상한 냄새가 난다.","감각동사 smell은 보어를 바로 취한다.","","FX","u11:FX0"],[413,3,10,22,"He speaks ","fluent","fluently"," Japanese.","그는 유창한 일본어를 한다.","명사를 꾸미는 형용사.","","FX","u11:FX1"],[414,3,10,22,"The baby slept ","peacefully","peaceful",".","아기는 평화롭게 잤다.","동사를 꾸미는 부사.","","FX","u11:FX2"],[415,3,10,22,"There is ","little","few"," water in the bottle.","병에 물이 거의 없다.","water는 셀 수 없으므로 little.","","FX","u11:FX3"],[416,3,10,22,"The room was warm ","enough","much"," for us.","그 방은 우리에게 충분히 따뜻했다.","enough는 형용사 뒤.","","FX","u11:FX4"],[417,3,10,22,"She was ","incredibly","incredible"," patient with the children.","그녀는 아이들에게 믿을 수 없을 만큼 인내심이 있었다.","형용사를 꾸미는 부사.","","FX","u11:FX5"],[418,3,10,22,"The flowers smell ","sweet","sweetly",".","꽃에서 달콤한 냄새가 난다.","감각동사 smell 뒤에는 형용사.","","FX","u11:FX6"],[419,3,10,22,"We have ","few","little"," options left.","우리에게 남은 선택지가 거의 없다.","options는 셀 수 있으므로 few.","","FX","u11:FX7"],[420,4,11,25,"Finish your homework, ","or","and"," you cannot go out.","숙제를 끝내라, 그러지 않으면 나갈 수 없다.","선택·경고의 or.","","E.A","c5u12A:EA1"],[421,4,11,25,"","Both","Either"," my sister and I like jazz.","누나와 나 둘 다 재즈를 좋아한다.","둘 다는 both A and B.","","E.A","c5u12A:EA2"],[422,4,11,25,"He is not a writer ","but","and"," a teacher.","그는 작가가 아니라 교사다.","not A but B 구문.","","E.A","c5u12A:EA3"],[423,4,11,26,"","Although","Despite"," he was tired, he kept working.","그는 피곤했지만 계속 일했다.","절을 이끄는 양보 접속사 Although.","","E.A","c5u12B:EA0"],[424,4,11,26,"I will wait ","until","unless"," you come back.","네가 돌아올 때까지 기다리겠다.","‘~할 때까지’는 until.","","E.A","c5u12B:EA1"],[425,4,11,26,"","Because","So"," it was raining, we stayed inside.","비가 와서 우리는 실내에 있었다.","이유를 나타내는 Because.","","E.A","c5u12B:EA2"],[426,4,11,26,"She spoke ","so","too"," softly that nobody heard her.","그녀는 너무 작게 말해서 아무도 듣지 못했다.","so ~ that 결과 구문.","","E.A","c5u12B:EA3"],[427,4,11,25,"Neither the food nor the service ","was",""," good.","음식도 서비스도 좋지 않았다.","nor 뒤 주어 the service에 일치.","","E.B.ok","c5u12A:EB0"],[428,4,11,25,"Both the coach and the players ","were",""," satisfied.","코치와 선수 모두 만족했다.","both A and B는 복수 취급.","","E.B.ok","c5u12A:EB1"],[429,4,11,25,"Not only ","does","is"," she sing well but also dances well.","그녀는 노래도 잘하고 춤도 잘 춘다.","not only 문두에서는 조동사 도치. 조동사는 does.","","E.B","c5u12A:EB2"],[430,4,11,25,"Either the manager or the clerks ","were","was"," wrong.","매니저나 점원 중 하나가 틀렸다.","or 뒤 주어 clerks에 일치 → were.","","E.B","c5u12A:EB3"],[431,4,11,26,"","If",""," it snows tomorrow, we will build a snowman.","내일 눈이 오면 눈사람을 만들 것이다.","조건의 if가 맞다.","","E.B.ok","c5u12B:EB0"],[432,4,11,26,"","Even though",""," he apologized, she was still angry.","그가 사과했지만 그녀는 여전히 화가 났다.","양보의 even though가 맞다.","","E.B.ok","c5u12B:EB1"],[433,4,11,26,"Because he was late, ","so","and"," he missed the bus.","그는 늦어서 버스를 놓쳤다.","because와 so를 함께 쓰지 않는다.","","E.B","c5u12B:EB2"],[434,4,11,26,"Wait here ","while",""," I make a call.","내가 전화하는 동안 여기서 기다려라.","시간의 while이 맞다.","","E.B.ok","c5u12B:EB3"],[435,4,11,25,"The movie was long, ","but","and"," it was fun.","그 영화는 길지만 재미있었다.","대조의 but.","","C","c5u12A:C0"],[436,4,11,25,"","Neither","Either"," he nor his friends were invited.","그도 친구들도 초대받지 못했다.","Neither A nor B 구문.","","C","c5u12A:C1"],[437,4,11,25,"Both my parents ","are","is"," teachers.","부모님 두 분 모두 교사다.","both A and B는 복수 취급.","","C","c5u12A:C2"],[438,4,11,26,"","Unless","Even"," you hurry, you will be late.","서두르지 않으면 늦을 것이다.","‘~하지 않으면’은 Unless.","","C","c5u12B:C0"],[439,4,11,26,"He was ","so","such"," tired that he could not walk.","그는 너무 피곤해서 걸을 수 없었다.","형용사 앞에는 so.","","C","c5u12B:C1"],[440,4,11,26,"We will start ","as soon as","as soon"," he arrives.","그가 도착하는 대로 시작하겠다.","as soon as 구문.","","C","c5u12B:C2"],[441,4,11,25,"He studied all night, ","so","but"," he passed the exam.","그는 밤새 공부해서 시험에 합격했다.","결과의 so.","","R","u12:R0"],[442,4,11,25,"","Although","Despite"," it was raining, the game went on.","비가 오는데도 경기는 계속되었다.","절을 이끄는 양보 접속사 Although.","","R","u12:R1"],[443,4,11,25,"Both the manager and the staff ","were","was"," happy.","매니저와 직원 모두 만족했다.","both A and B는 복수 취급.","","R","u12:R2"],[444,4,11,25,"","Unless","If"," you leave now, you will be late.","지금 떠나지 않으면 늦을 것이다.","‘~하지 않으면’은 Unless.","","R","u12:R3"],[445,4,11,25,"The scientist ","who","which"," discovered the drug won a prize.","그 약을 발견한 과학자가 상을 받았다.","사람 선행사 who.","","CH","ch5:CH0"],[446,4,11,25,"This is the village ","where","which"," my father grew up.","이곳은 아버지가 자란 마을이다.","장소 + 완전한 절 → where.","","CH","ch5:CH1"],[447,4,11,25,"I met a girl ","whose","who"," brother plays tennis.","나는 오빠가 테니스를 치는 소녀를 만났다.","소유격 whose.","","CH","ch5:CH2"],[448,4,11,25,"This is ","what","that"," he wanted to say.","이것이 그가 말하고자 했던 것이다.","선행사 포함 what.","","CH","ch5:CH3"],[449,4,11,25,"This is the ","largest","most large"," lake in the country.","이것은 그 나라에서 가장 큰 호수다.","1음절은 -est.","","FX","u12:FX0"],[450,4,11,25,"She is ","more","most"," careful than her brother.","그녀는 오빠보다 신중하다.","비교는 more.","","FX","u12:FX1"],[451,4,11,25,"The test was ","easier","more easy"," than I expected.","시험은 예상보다 쉬웠다.","easy의 비교급 easier.","","FX","u12:FX2"],[452,4,11,25,"He is the ","best","goodest"," player on the team.","그는 팀에서 최고의 선수다.","good의 최상급 best.","","FX","u12:FX3"],[453,4,11,25,"This road is ","longer","more long"," than that one.","이 길은 저 길보다 길다.","1음절은 -er.","","FX","u12:FX4"],[454,4,11,25,"Her voice is ","softer","more soft"," than mine.","그녀의 목소리는 내 것보다 부드럽다.","1음절은 -er.","","FX","u12:FX5"],[455,4,11,25,"This bag is ","lighter","more light"," than that one.","이 가방은 저것보다 가볍다.","1음절은 -er.","","FX","u12:FX7"],[456,4,12,27,"The artist ","who","which"," painted this is famous.","이 그림을 그린 화가는 유명하다.","사람 선행사이므로 who.","","E.A","c5u13A:EA0"],[457,4,12,27,"This is the house ","which","who"," my uncle built.","이것은 삼촌이 지은 집이다.","사물 선행사이므로 which.","","E.A","c5u13A:EA1"],[458,4,12,27,"The students ","whose","who"," names were called stood up.","이름이 불린 학생들이 일어났다.","소유격 관계대명사 whose.","","E.A","c5u13A:EA2"],[459,4,12,27,"","What","That"," he said surprised everyone.","그가 말한 것은 모두를 놀라게 했다.","선행사를 포함하는 what.","","E.A","c5u13A:EA3"],[460,4,12,28,"This is the village ","where","which"," my mother was born.","이곳은 어머니가 태어난 마을이다.","장소 선행사 + 완전한 절이므로 where.","","E.A","c5u13B:EA0"],[461,4,12,28,"I will never forget the day ","when","which"," we met.","우리가 만난 날을 잊지 못할 것이다.","시간 선행사 + 완전한 절이므로 when.","","E.A","c5u13B:EA1"],[462,4,12,28,"Tell me the reason ","why","how"," you left.","네가 떠난 이유를 말해 봐.","이유의 선행사에는 why.","","E.A","c5u13B:EA2"],[463,4,12,28,"This is the way ","that","how"," she cooks.","이것은 그녀가 요리하는 방식이다.","the way 뒤에는 how를 쓰지 않는다.","","E.A","c5u13B:EA3"],[464,4,12,28,"The office ","where","which"," I work is downtown.","내가 일하는 사무실은 시내에 있다.","장소 + 완전한 절이므로 where.","","E.A","c5u13B:EA4"],[465,4,12,29,"He failed the test, ","which","that"," made him sad.","그는 시험에 떨어졌고 그것이 그를 슬프게 했다.","계속적 용법에서는 that을 쓰지 않고 which.","","E.A","c5u13C:EA0"],[466,4,12,29,"The students ","who study","studies"," hard succeed.","열심히 공부하는 학생들이 성공한다.","선행사 students(복수)에 일치.","","E.A","c5u13C:EA1"],[467,4,12,29,"The man ","to whom","whom to"," I talked was a doctor.","내가 이야기한 남자는 의사였다.","전치사 + whom 어순.","","E.A","c5u13C:EA2"],[468,4,12,29,"This is the pen ","with which","which"," he writes.","이것은 그가 글을 쓰는 펜이다.","write with의 전치사가 필요하다.","","E.A","c5u13C:EA3"],[469,4,12,27,"The man ","who",""," called you is my boss.","너에게 전화한 남자는 내 상사다.","사람 선행사 who가 맞다.","","E.B.ok","c5u13A:EB0"],[470,4,12,27,"This is the town ","where",""," I grew up.","이곳은 내가 자란 마을이다.","장소 선행사 뒤 관계부사 where가 맞다.","","E.B.ok","c5u13A:EB1"],[471,4,12,27,"The car ","which","who"," hit the tree was stolen.","나무를 들이받은 차는 도난당한 차였다.","사물 선행사에는 which.","","E.B","c5u13A:EB2"],[472,4,12,27,"I know a girl ","who","which"," speaks five languages.","나는 다섯 개 언어를 하는 소녀를 안다.","사람 선행사에는 who.","","E.B","c5u13A:EB3"],[473,4,12,28,"The city ","where",""," she lives is quiet.","그녀가 사는 도시는 조용하다.","장소 + 완전한 절이므로 where가 맞다.","","E.B.ok","c5u13B:EB0"],[474,4,12,28,"The reason ","why",""," he left is unknown.","그가 떠난 이유는 알려지지 않았다.","이유 선행사 why가 맞다.","","E.B.ok","c5u13B:EB1"],[475,4,12,28,"The school ","which","where"," I attended was small.","내가 다닌 학교는 작았다.","attended의 목적어가 필요하므로 which.","","E.B","c5u13B:EB2"],[476,4,12,28,"This is the moment ","when","which"," everything changed.","이것은 모든 것이 바뀐 순간이다.","시간 선행사 + 완전한 절이므로 when.","","E.B","c5u13B:EB3"],[477,4,12,29,"She has two sons, ","both of whom",""," are doctors.","그녀에게는 아들이 둘 있는데 둘 다 의사다.","전치사 + whom 구문이 맞다.","","E.B.ok","c5u13C:EB1"],[478,4,12,29,"The girl ","who","which"," won the prize is my sister.","상을 받은 소녀는 내 여동생이다.","사람 선행사에는 who.","","E.B","c5u13C:EB2"],[479,4,12,29,"He was late, ","which","that"," annoyed his teacher.","그는 늦었고 그것이 선생님을 짜증나게 했다.","계속적 용법에는 which.","","E.B","c5u13C:EB3"],[480,4,12,27,"This is the book ","which","who"," I told you about.","이것은 내가 말한 책이다.","사물 선행사에는 which.","","C","c5u13A:C0"],[481,4,12,27,"The woman ","who","which"," helped me was a nurse.","나를 도운 여성은 간호사였다.","사람 선행사에는 who.","","C","c5u13A:C1"],[482,4,12,27,"","What","That"," you need is a good rest.","네게 필요한 것은 충분한 휴식이다.","선행사를 포함하는 What.","","C","c5u13A:C2"],[483,4,12,28,"The café ","where","which"," we met is closed.","우리가 만난 카페는 문을 닫았다.","완전한 절이므로 where.","","C","c5u13B:C0"],[484,4,12,28,"I know the boy ","who","where"," won the race.","나는 경주에서 이긴 소년을 안다.","사람 + 불완전한 절이므로 who.","","C","c5u13B:C1"],[485,4,12,28,"This is the house ","which","where"," he built last year.","이것은 그가 작년에 지은 집이다.","built의 목적어가 필요하므로 which.","","C","c5u13B:C2"],[486,4,12,29,"The house ","whose","which"," roof is red is mine.","지붕이 빨간 집이 내 집이다.","소유격 whose.","","C","c5u13C:C0"],[487,4,12,29,"I met a writer ","whose","which"," books are famous.","나는 책이 유명한 작가를 만났다.","소유격 whose.","","C","c5u13C:C1"],[488,4,12,29,"The people ","who","which"," live here are friendly.","여기 사는 사람들은 친절하다.","사람 선행사에는 who.","","C","c5u13C:C2"],[489,4,12,27,"The man ","who","which"," fixed my car is honest.","내 차를 고친 남자는 정직하다.","사람 선행사 who.","","R","u13:R0"],[490,4,12,27,"This is the book ","which","who"," changed my life.","이것은 내 인생을 바꾼 책이다.","사물 선행사 which.","","R","u13:R1"],[491,4,12,27,"I know a boy ","whose","who"," father is a chef.","나는 아버지가 요리사인 소년을 안다.","소유격 whose.","","R","u13:R2"],[492,4,12,27,"This is the town ","where","which"," I was born.","이곳은 내가 태어난 마을이다.","장소 + 완전한 절 → where.","","R","u13:R3"],[493,4,12,27,"This is the house ","which","where"," he built.","이것은 그가 지은 집이다.","built의 목적어가 필요하므로 which.","","FX","u13:FX2"],[494,4,12,27,"The people ","whose","who"," houses were flooded moved away.","집이 물에 잠긴 사람들은 이사 갔다.","소유격 whose.","","FX","u13:FX3"],[495,4,12,27,"The reason ","why","which"," she left is unknown.","그녀가 떠난 이유는 알려지지 않았다.","이유 선행사 why.","","FX","u13:FX4"],[496,4,12,27,"","What","That"," he said was true.","그가 말한 것은 사실이었다.","선행사를 포함하는 What.","","FX","u13:FX5"],[497,4,12,27,"The students ","who","which"," studied hard passed.","열심히 공부한 학생들이 합격했다.","선행사 students에 일치.","","FX","u13:FX6"],[498,4,12,27,"The town ","where","which"," she lives is quiet.","그녀가 사는 마을은 조용하다.","완전한 절이므로 where.","","FX","u13:FX7"],[499,5,13,30,"The gift was for my sister and ","me","I",".","그 선물은 여동생과 나를 위한 것이었다.","전치사 for 뒤에는 목적격 me.","","E.A","c6u14A:EA0"],[500,5,13,30,"","She","Her"," and I went to the market.","그녀와 나는 시장에 갔다.","주어 자리에는 주격 She.","","E.A","c6u14A:EA1"],[501,5,13,30,"They painted the room ","themselves","theirselves",".","그들은 방을 직접 칠했다.","재귀대명사는 themselves.","","E.A","c6u14A:EA2"],[502,5,13,30,"The children enjoyed ","themselves","themself"," at the zoo.","아이들은 동물원에서 즐거운 시간을 보냈다.","주어와 목적어가 같으므로 themselves.","","E.A","c6u14A:EA3"],[503,5,13,31,"Some of the apples were rotten, but ","others","other"," were fine.","사과 몇 개는 썩었지만 나머지는 괜찮았다.","복수 대상의 ‘다른 것들’은 others.","","E.A","c6u14B:EA0"],[504,5,13,31,"I have two pens. One is blue, and ","the other","another"," is black.","나는 펜이 두 자루 있다. 하나는 파랗고 다른 하나는 검다.","둘 중 나머지 하나는 the other.","","E.A","c6u14B:EA1"],[505,5,13,31,"","None","No"," of the information was useful.","그 정보 중 유용한 것은 없었다.","none of + 단수명사도 가능하며 none이 적절하다.","","E.A","c6u14B:EA2"],[506,5,13,31,"Would you like ","some","any"," tea?","차 한 잔 하시겠어요?","권유의 의문문에서는 some.","","E.A","c6u14B:EA3"],[507,5,13,32,"Each student must bring ","his or her","their"," book.","각 학생은 자기 책을 가져와야 한다.","each는 단수 취급이므로 his or her.","","E.A","c6u14C:EA0"],[508,5,13,32,"The team celebrated ","its","their"," victory.","그 팀은 승리를 자축했다.","team은 하나의 단위로 보아 its.","","E.A","c6u14C:EA1"],[509,5,13,32,"Pick ","it up","up it"," before you go.","가기 전에 그것을 챙겨라.","대명사는 동사와 부사 사이에 온다.","","E.A","c6u14C:EA2"],[510,5,13,32,"I do not think ","so","it",".","나는 그렇게 생각하지 않는다.","앞 절 내용은 so로 받는다.","","E.A","c6u14C:EA3"],[511,5,13,30,"She bought a gift for ","herself","",".","그녀는 자신을 위해 선물을 샀다.","주어와 같은 대상이므로 herself가 맞다.","","E.B.ok","c6u14A:EB0"],[512,5,13,30,"My brother and ","I",""," share a room.","형과 나는 방을 함께 쓴다.","주어 자리이므로 I가 맞다.","","E.B.ok","c6u14A:EB1"],[513,5,13,30,"He taught ","himself","him"," to play guitar.","그는 스스로 기타를 배웠다.","주어와 목적어가 같으므로 himself.","","E.B","c6u14A:EB2"],[514,5,13,30,"Please sit between Tom and ","me","I",".","톰과 나 사이에 앉아 주세요.","전치사 뒤에는 목적격 me.","","E.B","c6u14A:EB3"],[515,5,13,31,"","Each",""," of the boys has a ball.","소년들 각자 공을 하나씩 가지고 있다.","each of + 복수명사 + 단수동사가 맞다.","","E.B.ok","c6u14B:EB0"],[516,5,13,31,"","All",""," of the cake was eaten.","케이크가 모두 먹혔다.","all of + 단수명사 + 단수동사가 맞다.","","E.B.ok","c6u14B:EB1"],[517,5,13,31,"I do not have ","any","some"," money.","나는 돈이 없다.","부정문에서는 any.","","E.B","c6u14B:EB2"],[518,5,13,31,"","One","Another"," of the two answers is right.","두 답 중 하나가 맞다.","둘 중 하나는 one of the two.","","E.B","c6u14B:EB3"],[519,5,13,32,"Everybody has ","his or her",""," own style.","모두 자기만의 스타일이 있다.","everybody는 단수 취급.","","E.B.ok","c6u14C:EB0"],[520,5,13,32,"The company raised ","its",""," prices again.","그 회사는 값을 또 올렸다.","회사는 단수 취급.","","E.B.ok","c6u14C:EB1"],[521,5,13,32,"Nobody ","has","have"," finished the homework.","아무도 숙제를 끝내지 못했다.","nobody는 단수 취급.","","E.B","c6u14C:EB2"],[522,5,13,32,"Turn ","it off","off it"," before you leave.","가기 전에 그것을 꺼라.","대명사는 동사와 부사 사이.","","E.B","c6u14C:EB3"],[523,5,13,30,"The prize went to ","her","she"," and her team.","그 상은 그녀와 그녀의 팀에게 돌아갔다.","전치사 to 뒤에는 목적격.","","C","c6u14A:C0"],[524,5,13,30,"They built the shed ","themselves","theirselves",".","그들은 창고를 직접 지었다.","재귀대명사 themselves.","","C","c6u14A:C1"],[525,5,13,30,"He looked at ","himself","him"," in the mirror.","그는 거울 속의 자신을 보았다.","주어와 목적어가 같으면 himself.","","C","c6u14A:C2"],[526,5,13,31,"","Some","Other"," of the students were absent.","학생 몇 명이 결석했다.","복수 대상의 ‘몇몇’은 Some.","","C","c6u14B:C0"],[527,5,13,31,"","None","No"," of the water was clean.","그 물은 깨끗하지 않았다.","none of + 단수명사 + 단수동사.","","C","c6u14B:C1"],[528,5,13,31,"I need ","some","any"," time to think.","생각할 시간이 좀 필요하다.","긍정문에는 some.","","C","c6u14B:C2"],[529,5,13,32,"The government announced ","its","their"," plan.","정부는 계획을 발표했다.","government는 단수 취급.","","C","c6u14C:C0"],[530,5,13,32,"Someone left ","his or her","their"," umbrella here.","누군가 우산을 두고 갔다.","someone은 단수 취급.","","C","c6u14C:C1"],[531,5,13,32,"I hope ","so","it",", too.","나도 그러길 바란다.","앞 절 내용은 so로 받는다.","","C","c6u14C:C2"],[532,5,13,30,"The letter was addressed to my brother and ","me","I",".","그 편지는 형과 나에게 보내졌다.","전치사 to 뒤에는 목적격 me.","","R","u14:R0"],[533,5,13,30,"","They","Them"," and I often play tennis together.","그들과 나는 자주 테니스를 친다.","주어 자리에는 주격 They.","","R","u14:R1"],[534,5,13,30,"She made the curtains ","herself","hers",".","그녀는 커튼을 직접 만들었다.","강조의 재귀대명사 herself.","","R","u14:R2"],[535,5,13,30,"","None","No"," of the students were ready.","학생 중 아무도 준비되지 않았다.","none of + 복수명사 구문이 맞다.","","R","u14:R3"],[536,5,13,30,"The message was sent to my sister and ","me","I",".","그 메시지는 언니와 나에게 보내졌다.","전치사 to 뒤에는 목적격 me.","","CH","ch6:CH0"],[537,5,13,30,"He repaired the bike ","himself","hisself",".","그는 자전거를 직접 고쳤다.","재귀대명사는 himself.","","CH","ch6:CH1"],[538,5,13,30,"You ","should","should to"," drink more water.","물을 더 마셔야 한다.","should 뒤에는 동사원형.","","CH","ch6:CH2"],[539,5,13,30,"If I ","had","have"," more time, I would travel.","시간이 더 있다면 여행할 텐데.","현재 반대의 가정법 과거.","","CH","ch6:CH3"],[540,5,13,30,"Between you and ","me","I",", this is a secret.","너와 나 사이의 비밀이니 말하지 마.","전치사 between 뒤에는 me.","","FX","u14:FX0"],[541,5,13,30,"He bought a present for ","himself","his",".","그는 자신을 위해 선물을 샀다.","재귀대명사 himself.","","FX","u14:FX1"],[542,5,13,30,"I do not have ","any","some"," questions.","나는 질문이 없다.","부정문에서는 any.","","FX","u14:FX2"],[543,5,13,30,"","Each","Every"," of the girls was ready.","소녀들 각자 준비가 되어 있었다.","each of + 복수명사.","","FX","u14:FX3"],[544,5,13,30,"The team celebrated ","its","their"," win.","그 팀은 승리를 자축했다.","team은 단수 취급.","","FX","u14:FX4"],[545,5,13,30,"I think ","so","it",", too.","나도 그렇게 생각한다.","앞 절 내용은 so로 받는다.","","FX","u14:FX5"],[546,5,13,30,"Pick ","it up","up it"," before you leave.","가기 전에 그것을 주워라.","대명사는 동사와 부사 사이.","","FX","u14:FX6"],[547,5,13,30,"","One","Some"," of the two is mine.","둘 중 하나는 내 것이다.","둘 중 하나는 one.","","FX","u14:FX7"],[548,5,14,33,"You ","should","should to"," see a doctor soon.","너는 곧 진찰을 받아야 한다.","should 뒤에는 동사원형.","","E.A","c6u15A:EA0"],[549,5,14,33,"He ","can","cans"," speak three languages.","그는 세 개 언어를 할 수 있다.","조동사 can은 인칭에 따라 변하지 않는다.","","E.A","c6u15A:EA1"],[550,5,14,33,"It ","must","must to"," be cold outside.","밖이 분명 추울 것이다.","조동사 뒤에는 동사원형 be.","","E.A","c6u15A:EA2"],[551,5,14,33,"She ","may","mays"," come later.","그녀는 나중에 올지도 모른다.","조동사 may는 형태가 변하지 않는다.","","E.A","c6u15A:EA3"],[552,5,14,34,"He ","must have forgotten","must forget"," our appointment.","그는 우리 약속을 잊었음이 틀림없다.","과거 사실에 대한 강한 추측은 must have p.p.","","E.A","c6u15B:EA0"],[553,5,14,34,"She ","cannot have written","cannot write"," this alone.","그녀가 혼자 이것을 썼을 리 없다.","과거 부정 추측은 cannot have p.p.","","E.A","c6u15B:EA1"],[554,5,14,34,"You ","should have told","should tell"," me earlier.","너는 나에게 더 일찍 말했어야 했다.","과거 후회는 should have p.p.","","E.A","c6u15B:EA2"],[555,5,14,34,"They ","may have left","may leave"," already.","그들은 이미 떠났을지도 모른다.","과거 추측은 may have p.p.","","E.A","c6u15B:EA3"],[556,5,14,35,"If I ","had","have"," a car, I would drive to work.","차가 있다면 차로 출근할 것이다.","현재 사실의 반대이므로 가정법 과거 had.","","E.A","c6u15C:EA0"],[557,5,14,35,"If she ","were","is"," here, she would help us.","그녀가 여기 있다면 우리를 도울 것이다.","가정법에서 be동사는 주어에 관계없이 were.","","E.A","c6u15C:EA1"],[558,5,14,35,"If we ","had known","knew",", we would have come.","알았더라면 우리는 왔을 것이다.","과거 사실의 반대이므로 had known.","","E.A","c6u15C:EA2"],[559,5,14,35,"I wish I ","could","can"," fly like a bird.","새처럼 날 수 있다면 좋겠다.","I wish + 과거형 could.","","E.A","c6u15C:EA3"],[560,5,14,33,"You ","must",""," not smoke here.","여기서 담배를 피우면 안 된다.","금지의 must not이 맞다.","","E.B.ok","c6u15A:EB0"],[561,5,14,33,"","Can",""," you help me?","나를 도와줄 수 있니?","능력·요청의 can이 맞다.","","E.B.ok","c6u15A:EB1"],[562,5,14,33,"He ","can","can to"," swim well.","그는 수영을 잘한다.","조동사 뒤에는 동사원형.","","E.B","c6u15A:EB2"],[563,5,14,33,"You ","should","should to"," rest.","너는 쉬어야 한다.","should 뒤에는 동사원형.","","E.B","c6u15A:EB3"],[564,5,14,34,"I ","should have",""," checked the address.","주소를 확인했어야 했다.","후회의 should have p.p.가 맞다.","","E.B.ok","c6u15B:EB0"],[565,5,14,34,"He ","must have",""," taken the wrong train.","그는 기차를 잘못 탔음이 틀림없다.","과거 추측이 맞다.","","E.B.ok","c6u15B:EB1"],[566,5,14,34,"She ","must have finished","must finish"," it yesterday.","그녀는 어제 그것을 끝냈음이 틀림없다.","과거 추측에는 have p.p.가 필요하다.","","E.B","c6u15B:EB2"],[567,5,14,34,"You ","should have asked","should asked"," me first.","너는 먼저 나에게 물었어야 했다.","should 뒤에 have p.p.","","E.B","c6u15B:EB3"],[568,5,14,35,"If it ","were",""," warmer, we would go out.","더 따뜻하면 우리는 나갈 것이다.","가정법 과거 were가 맞다.","","E.B.ok","c6u15C:EB0"],[569,5,14,35,"He acts as if he ","owned",""," the place.","그는 마치 자기 집인 것처럼 행동한다.","as if + 가정법 과거가 맞다.","","E.B.ok","c6u15C:EB1"],[570,5,14,35,"If I ","were","am"," you, I would accept the offer.","내가 너라면 그 제안을 받아들일 것이다.","가정법에서 be동사는 were.","","E.B","c6u15C:EB2"],[571,5,14,35,"If he ","had studied","studied",", he would have passed.","그가 공부했더라면 합격했을 것이다.","과거 반대는 had studied.","","E.B","c6u15C:EB3"],[572,5,14,33,"She ","must","must to"," finish the work today.","그녀는 오늘 일을 끝내야 한다.","must 뒤에는 동사원형.","","C","c6u15A:C0"],[573,5,14,33,"He ","can play","can plays"," the piano very well.","그는 피아노를 아주 잘 칠 수 있다.","조동사 뒤에는 동사원형.","","C","c6u15A:C1"],[574,5,14,33,"You ","had","should"," better go now.","지금 가는 편이 좋겠다.","had better 구문.","","C","c6u15A:C2"],[575,5,14,34,"He ","cannot","can"," have seen the sign.","그가 표지판을 봤을 리 없다.","과거 부정 추측은 cannot have p.p.","","C","c6u15B:C0"],[576,5,14,34,"I ","should","will"," have called her yesterday.","그녀에게 어제 전화했어야 했다.","과거 후회는 should have p.p.","","C","c6u15B:C1"],[577,5,14,34,"They ","must have","must"," arrived by now.","그들은 지금쯤 도착했음이 틀림없다.","과거 추측은 must have p.p.","","C","c6u15B:C2"],[578,5,14,35,"If I ","had","have"," known, I would have called.","알았더라면 전화했을 것이다.","가정법 과거완료는 had known.","","C","c6u15C:C0"],[579,5,14,35,"If he ","were","is"," here, he would tell us.","그가 여기 있다면 우리에게 말해 줄 것이다.","가정법의 be동사는 were.","","C","c6u15C:C1"],[580,5,14,35,"I wish I ","had","have"," studied harder.","더 열심히 공부했더라면 좋았을 텐데.","과거 후회는 had p.p.","","C","c6u15C:C2"],[581,5,14,33,"You ","should","should to"," ask for help if you need it.","필요하면 도움을 청해야 한다.","should 뒤에는 동사원형.","","R","u15:R0"],[582,5,14,33,"He ","can","cans"," solve difficult problems.","그는 어려운 문제를 풀 수 있다.","조동사 can은 형태가 변하지 않는다.","","R","u15:R1"],[583,5,14,33,"She ","must have forgotten","must forget"," the meeting.","그녀는 회의를 잊었음이 틀림없다.","과거 추측은 must have p.p.","","R","u15:R2"],[584,5,14,33,"If I ","were","am"," you, I would take the job.","내가 너라면 그 일을 맡겠다.","가정법의 be동사는 were.","","R","u15:R3"],[585,5,14,33,"You ","must","must to"," wear a helmet.","헬멧을 써야 한다.","must 뒤에는 동사원형.","","FX","u15:FX0"],[586,5,14,33,"If he ","were","is"," taller, he could reach it.","그가 더 컸다면 닿을 수 있었을 텐데.","가정법의 be동사는 were.","","FX","u15:FX1"],[587,5,14,33,"I wish I ","could","can"," fly.","날 수 있다면 좋겠다.","I wish + 과거형.","","FX","u15:FX2"],[588,5,14,33,"She ","cannot have known","cannot knew"," the answer.","그녀가 답을 알았을 리 없다.","과거 부정 추측은 cannot have p.p.","","FX","u15:FX3"],[589,5,14,33,"We ","should have left","should left"," earlier.","더 일찍 떠났어야 했다.","should have p.p.","","FX","u15:FX4"],[590,5,14,33,"He ","may","maybe"," be at the office now.","그는 지금 사무실에 있을지도 모른다.","추측의 조동사 may.","","FX","u15:FX5"],[591,5,14,33,"If you ","studied","study"," harder, you would pass.","더 열심히 공부하면 합격할 텐데.","가정법 과거 studied.","","FX","u15:FX6"],[592,5,14,33,"You ","had","would"," better rest.","쉬는 편이 좋겠다.","had better + 동사원형.","","FX","u15:FX7"]]};
+  var META = QUIZ.meta;
+  var CH = META.chapters, UN = META.units, SEC = META.sections;
+  var Q = QUIZ.items.map(function (r) {
+    return { id: r[0], c: r[1], u: r[2], s: r[3], p: r[4], a: r[5], b: r[6], f: r[7], k: r[8], n: r[9], g: r[10], src: r[11], key: r[12] };
+  });
+  var QMAP = new Map(Q.map(function (q) { return [q.id, q]; }));
+  var SRC_LABEL = { 'E.A': 'Grammar Practice', 'E.B': 'Grammar Practice · 판단', 'E.B.ok': 'Grammar Practice · 판단', 'C': '오류 찾기', 'R': 'Review Test', 'CH': 'Actual Test', 'FX': 'Review Test · 교정' };
+
+  /* ======================= 저장소 (항목별 키) ======================= */
+  var K_XP = 'pt:xp';
+  var K_BEST = 'pt:bestCombo';
+  var K_TOTAL = 'pt:totalAnswered';
+  var K_CORRECT = 'pt:totalCorrect';
+  var K_SOUND = 'pt:sound';
+  var K_STAMP = 'pt:stamp:';
+  var WRONG = 'pt:wrong:';
+  function wrongKey(id) { return WRONG + id; }
+  function chTotalKey(c) { return 'pt:ch:' + (c + 1) + ':total'; }
+  function chCorrectKey(c) { return 'pt:ch:' + (c + 1) + ':correct'; }
+
+  function lsGet(k) { try { return window.localStorage.getItem(k); } catch (e) { return null; } }
+  function lsSet(k, v) { try { window.localStorage.setItem(k, String(v)); } catch (e) {} }
+  function lsDel(k) { try { window.localStorage.removeItem(k); } catch (e) {} }
+
+  /* ======================= 날짜 / 시드 난수 ======================= */
+  var WD = ['일', '월', '화', '수', '목', '금', '토'];
+  function pad2(n) { return (n < 10 ? '0' : '') + n; }
+  function dstr(d) { return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()); }
+  function addDays(d, n) { return new Date(d.getFullYear(), d.getMonth(), d.getDate() + n); }
+  function startOfDay(d) { return new Date(d.getFullYear(), d.getMonth(), d.getDate()); }
+
+  function hashStr(s) {
+    var h = 1779033703 ^ s.length;
+    for (var i = 0; i < s.length; i++) {
+      h = Math.imul(h ^ s.charCodeAt(i), 3432918353);
+      h = (h << 13) | (h >>> 19);
+    }
+    h = Math.imul(h ^ (h >>> 16), 2246822507);
+    h = Math.imul(h ^ (h >>> 13), 3266489909);
+    return (h ^ (h >>> 16)) >>> 0;
+  }
+  function mulberry32(a) {
+    return function () {
+      a |= 0; a = (a + 0x6D2B79F5) | 0;
+      var t = Math.imul(a ^ (a >>> 15), 1 | a);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+  function shuffle(arr, rng) {
+    for (var i = arr.length - 1; i > 0; i--) {
+      var j = Math.floor(rng() * (i + 1));
+      var t = arr[i]; arr[i] = arr[j]; arr[j] = t;
+    }
+    return arr;
+  }
+
+  /* ======================= 진행 상태 읽기 ======================= */
+  var xp = Math.max(0, Number(lsGet(K_XP) || 0) || 0);
+  var bestCombo = Math.max(0, Number(lsGet(K_BEST) || 0) || 0);
+  var totalAnswered = Math.max(0, Number(lsGet(K_TOTAL) || 0) || 0);
+  var totalCorrect = Math.max(0, Number(lsGet(K_CORRECT) || 0) || 0);
+  var soundOn = lsGet(K_SOUND) !== 'off';
+  var wrongSet = new Set();
+  (function loadWrong() {
+    try {
+      for (var i = 0; i < window.localStorage.length; i++) {
+        var k = window.localStorage.key(i);
+        if (k && k.indexOf(WRONG) === 0) {
+          var id = Number(k.slice(WRONG.length));
+          if (QMAP.has(id)) wrongSet.add(id);
+        }
+      }
+    } catch (e) {}
+  })();
+
+  var state = { view: 'home', session: null, round: null };
+
+  /* ======================= 레벨 / XP ======================= */
+  function needFor(lv) { return 80 + (lv - 1) * 40; }
+  function levelInfo(v) {
+    var lv = 1, rest = Math.max(0, v | 0), need = needFor(1);
+    while (rest >= need && lv < 99) { rest -= need; lv++; need = needFor(lv); }
+    return { lv: lv, cur: rest, need: need, pct: lv >= 99 ? 100 : Math.min(100, Math.round(rest / need * 100)) };
+  }
+  function addXP(n) {
+    xp = Math.max(0, xp + n);
+    lsSet(K_XP, xp);
+    paintLevel();
+    paintQuizXp();
+  }
+
+  /* ======================= 효과음 (AudioContext 있을 때만) ======================= */
+  var AC = null;
+  function getAC() {
+    if (!soundOn) return null;
+    var Ctor = window.AudioContext || window.webkitAudioContext;
+    if (!Ctor) return null;
+    try {
+      if (!AC) AC = new Ctor();
+      if (AC.state === 'suspended' && AC.resume) AC.resume();
+      return AC;
+    } catch (e) { return null; }
+  }
+  function beep(freqs, type, dur, vol) {
+    var ac = getAC();
+    if (!ac) return;
+    try {
+      var t0 = ac.currentTime;
+      for (var i = 0; i < freqs.length; i++) {
+        var o = ac.createOscillator();
+        var g = ac.createGain();
+        o.type = type || 'triangle';
+        o.frequency.value = freqs[i];
+        var t = t0 + i * 0.075;
+        g.gain.setValueAtTime(0.0001, t);
+        g.gain.exponentialRampToValueAtTime(vol || 0.11, t + 0.012);
+        g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+        o.connect(g); g.connect(ac.destination);
+        o.start(t); o.stop(t + dur + 0.03);
+      }
+    } catch (e) {}
+  }
+  function sfxCorrect(combo) { beep(combo >= 3 ? [660, 880, 1120] : [660, 880], 'triangle', 0.15, 0.11); }
+  function sfxWrong() { beep([210, 150], 'sawtooth', 0.17, 0.07); }
+  function sfxStamp() { beep([520, 660, 880, 1040], 'triangle', 0.16, 0.1); }
+
+  /* ======================= DOM ======================= */
+  function $(id) { return document.getElementById(id); }
+  var elTodayLabel = $('todayLabel'), elStreakChip = $('streakChip'), elHeroSub = $('heroSub');
+  var elDailyBtn = $('dailyBtn'), elHeroStamp = $('heroStamp'), elHeroStampScore = $('heroStampScore');
+  var elStamps = $('stamps'), elWeekRange = $('weekRange');
+  var elChapterGrid = $('chapterGrid');
+  var elWrongCount = $('wrongCount'), elWrongSub = $('wrongSub'), elReviewBtn = $('reviewBtn');
+  var elStatTotal = $('statTotal'), elStatAcc = $('statAcc'), elStatCombo = $('statCombo');
+  var elSoundToggle = $('soundToggle');
+  var elLvName = $('lvName'), elLvFill = $('lvFill'), elLvXp = $('lvXp');
+
+  var elModeLabel = $('modeLabel'), elQuizXp = $('quizXp'), elQuitBtn = $('quitBtn');
+  var elPips = $('pips'), elQCounter = $('qCounter'), elComboChip = $('comboChip');
+  var elQCard = $('qCard'), elQNo = $('qNo'), elQType = $('qType'), elQSrc = $('qSrc'), elQTag = $('qTag');
+  var elQStem = $('qStem'), elQSentence = $('qSentence'), elQOptions = $('qOptions');
+  var elQFeedback = $('qFeedback'), elFbMain = $('fbMain'), elFbXp = $('fbXp');
+  var elQExplain = $('qExplain'), elExFix = $('exFix'), elExKo = $('exKo'), elExNote = $('exNote'), elExSrc = $('exSrc');
+  var elNextBtn = $('nextBtn');
+
+  var elResultLabel = $('resultLabel'), elResultTitle = $('resultTitle'), elResultSeal = $('resultSeal');
+  var elSealScore = $('sealScore'), elResultSub = $('resultSub'), elResultNote = $('resultNote');
+  var elRsAcc = $('rsAcc'), elRsXp = $('rsXp'), elRsCombo = $('rsCombo'), elRsLevel = $('rsLevel');
+  var elRsLvBar = $('rsLvBar'), elRsLvText = $('rsLvText');
+  var elWrongList = $('wrongList'), elWrongListSub = $('wrongListSub'), elWrongListBlock = $('wrongListBlock');
+  var elWrongListHead = $('wrongListHead');
+  var elRetryBtn = $('retryBtn'), elHomeBtn = $('homeBtn');
+
+  function showView(name) {
+    var views = document.querySelectorAll('.view');
+    for (var i = 0; i < views.length; i++) views[i].classList.toggle('active', views[i].id === 'view-' + name);
+    state.view = name;
+    try { window.scrollTo(0, 0); } catch (e) {}
+  }
+
+  function paintLevel() {
+    var li = levelInfo(xp);
+    elLvName.textContent = 'Lv.' + li.lv;
+    elLvFill.style.width = li.pct + '%';
+    elLvXp.textContent = li.cur + ' / ' + li.need + ' XP';
+  }
+  function paintQuizXp() {
+    var li = levelInfo(xp);
+    if (elQuizXp) elQuizXp.textContent = '⚡ ' + xp + ' XP · Lv.' + li.lv;
+  }
+
+  /* ======================= 홈 ======================= */
+  function stampScoreOf(v) {
+    if (!v) return null;
+    var parts = String(v).split('/');
+    var n = parseInt(parts[0], 10);
+    var d = parseInt(parts[1], 10);
+    if (!isFinite(n) || !isFinite(d) || d <= 0) return { n: 0, d: 10 };
+    return { n: n, d: d };
+  }
+  function streakFor(now) {
+    var d = startOfDay(now);
+    if (!lsGet(K_STAMP + dstr(d))) d = addDays(d, -1);
+    var n = 0;
+    while (lsGet(K_STAMP + dstr(d)) && n < 1000) { n++; d = addDays(d, -1); }
+    return n;
+  }
+
+  function makeDailySet(dateStr) {
+    var rng = mulberry32(hashStr('piltong-daily-v1|' + dateStr));
+    var pool = Q.slice();
+    shuffle(pool, rng);
+    var chosen = [], inSet = new Set(), cnt = [0, 0, 0, 0, 0, 0], i;
+    var order = [0, 1, 2, 3, 4, 5];
+    shuffle(order, rng);
+    for (i = 0; i < order.length; i++) {
+      var c = order[i];
+      for (var k = 0; k < pool.length; k++) {
+        if (pool[k].c === c && !inSet.has(pool[k].id)) { chosen.push(pool[k]); inSet.add(pool[k].id); cnt[c]++; break; }
+      }
+    }
+    for (i = 0; i < pool.length && chosen.length < 10; i++) {
+      var q = pool[i];
+      if (inSet.has(q.id) || cnt[q.c] >= 2) continue;
+      chosen.push(q); inSet.add(q.id); cnt[q.c]++;
+    }
+    for (i = 0; i < pool.length && chosen.length < 10; i++) {
+      if (!inSet.has(pool[i].id)) { chosen.push(pool[i]); inSet.add(pool[i].id); }
+    }
+    shuffle(chosen, rng);
+    return chosen.map(function (x) { return x.id; });
+  }
+
+  function renderHome() {
+    paintLevel();
+    var now = new Date();
+    var ds = dstr(now);
+    elTodayLabel.textContent = (now.getMonth() + 1) + '.' + now.getDate() + ' (' + WD[now.getDay()] + ')';
+
+    var sv = lsGet(K_STAMP + ds);
+    var sc = stampScoreOf(sv);
+    if (sc) {
+      elHeroStamp.hidden = false;
+      elHeroStampScore.textContent = sc.n + '/' + sc.d;
+      elHeroSub.textContent = '오늘 10장 완료! ' + sc.n + '문제를 맞혔어요. 다시 풀어도 좋아요.';
+      elDailyBtn.innerHTML = '오늘 카드 다시 풀기 <span aria-hidden="true">↻</span>';
+      elDailyBtn.classList.remove('btn-pop'); elDailyBtn.classList.add('btn-ghost');
+    } else {
+      elHeroStamp.hidden = true;
+      elHeroSub.textContent = '매일 새 덱이 열려요. 하루 10장이면 문법 감각이 살아나요!';
+      elDailyBtn.innerHTML = '10문제 뽑기 <span aria-hidden="true">→</span>';
+      elDailyBtn.classList.add('btn-pop'); elDailyBtn.classList.remove('btn-ghost');
+    }
+
+    var streak = streakFor(now);
+    elStreakChip.innerHTML = streak > 0 ? '🔥 <b>' + streak + '</b>일 연속' : '🔥 오늘 첫 도장 어때요?';
+
+    // 7일 도장판 (오늘 포함 최근 7일)
+    elStamps.innerHTML = '';
+    var first = addDays(now, -6);
+    elWeekRange.textContent = (first.getMonth() + 1) + '.' + first.getDate() + ' ~ ' + (now.getMonth() + 1) + '.' + now.getDate();
+    for (var i = 6; i >= 0; i--) {
+      var d = addDays(now, -i);
+      var v = lsGet(K_STAMP + dstr(d));
+      var cell = document.createElement('li');
+      cell.className = 'stamp-cell' + (i === 0 ? ' today' : '') + (v ? ' done' : '');
+      var circle = document.createElement('span');
+      circle.className = 'st-circle';
+      if (v) {
+        var ss = stampScoreOf(v);
+        circle.textContent = '✓';
+        cell.title = (d.getMonth() + 1) + '월 ' + d.getDate() + '일 · ' + ss.n + '/' + ss.d;
+        circle.setAttribute('aria-label', (d.getMonth() + 1) + '월 ' + d.getDate() + '일 출석 도장, ' + ss.n + '문제 정답');
+      } else {
+        circle.textContent = '·';
+        circle.setAttribute('aria-label', (d.getMonth() + 1) + '월 ' + d.getDate() + '일 미완료');
+      }
+      var wd = document.createElement('span');
+      wd.className = 'st-wd';
+      wd.textContent = i === 0 ? '오늘' : WD[d.getDay()] + ' ' + d.getDate();
+      cell.appendChild(circle); cell.appendChild(wd);
+      elStamps.appendChild(cell);
+    }
+
+    // 챕터 카드
+    elChapterGrid.innerHTML = '';
+    CH.forEach(function (ch, ci) {
+      var tot = Number(lsGet(chTotalKey(ci)) || 0) || 0;
+      var cor = Number(lsGet(chCorrectKey(ci)) || 0) || 0;
+      var acc = tot > 0 ? Math.round(cor / tot * 100) : 0;
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'chapter-card chc-' + ci;
+      b.setAttribute('aria-label', 'CH ' + (ci + 1) + ' ' + ch.t + ' 10문제 도전, 누적 정답률 ' + acc + '%');
+      b.innerHTML = '<span class="ch-top"><span class="ch-no">CH ' + (ci + 1) + '</span><span class="ch-go">도전 →</span></span>' +
+        '<span class="ch-name"></span>' +
+        '<span class="ch-meta"><span class="ch-acc">' + (tot > 0 ? '정답률 ' + acc + '%' : '아직 도전 전') + '</span>' +
+        '<span class="ch-tot">' + (tot > 0 ? tot + '문제 풀이' : ch_units_count(ci) + '문항') + '</span></span>' +
+        '<span class="bar"><i style="width:' + acc + '%"></i></span>';
+      b.querySelector('.ch-name').textContent = ch.t;
+      b.addEventListener('click', function () { startSession('chapter', { chapter: ci }); });
+      elChapterGrid.appendChild(b);
+    });
+
+    // 오답 덱
+    elWrongCount.textContent = wrongSet.size;
+    if (wrongSet.size > 0) {
+      elWrongSub.textContent = '틀린 문제가 카드처럼 쌓여 있어요. 다시 맞히면 덱에서 졸업!';
+      elReviewBtn.disabled = false;
+      elReviewBtn.textContent = '복습 뽑기';
+    } else {
+      elWrongSub.textContent = '오답 카드가 없어요. 틀리면 이 덱에 자동으로 쌓여요!';
+      elReviewBtn.disabled = true;
+      elReviewBtn.textContent = '오답 없음';
+    }
+
+    elStatTotal.textContent = totalAnswered;
+    elStatAcc.textContent = (totalAnswered > 0 ? Math.round(totalCorrect / totalAnswered * 100) : 0) + '%';
+    elStatCombo.textContent = bestCombo > 0 ? '🔥 x' + bestCombo : '0';
+
+    elSoundToggle.textContent = soundOn ? '🔊 효과음 켬' : '🔇 효과음 끔';
+    elSoundToggle.setAttribute('aria-pressed', soundOn ? 'true' : 'false');
+  }
+  function ch_units_count(ci) {
+    var n = 0; for (var i = 0; i < Q.length; i++) if (Q[i].c === ci) n++;
+    return n;
+  }
+
+  /* ======================= 문제 만들기 ======================= */
+  function makeRound(q, rng) {
+    var type;
+    if (!q.b) type = 'ox';
+    else type = rng() < 0.5 ? 'ab' : 'ox';
+    var r = { q: q, type: type, answered: false, ok: false, user: null, gain: 0 };
+    if (type === 'ab') {
+      var opts = [q.a, q.b];
+      if (rng() < 0.5) opts = [opts[1], opts[0]];
+      r.options = opts;
+      r.answerIdx = (opts[0] === q.a) ? 0 : 1;
+    } else {
+      r.showWrong = !!q.b && (rng() < 0.5);
+      r.answerO = !r.showWrong;
+    }
+    return r;
+  }
+
+  function startSession(mode, opts) {
+    opts = opts || {};
+    var now = new Date();
+    var ids = [], rng, label = '', chapter = null, date = null;
+    if (mode === 'daily') {
+      date = dstr(now);
+      ids = makeDailySet(date);
+      rng = mulberry32(hashStr('piltong-rounds-v1|' + date));
+      label = '오늘의 10문제';
+    } else if (mode === 'chapter') {
+      chapter = opts.chapter | 0;
+      var pool = [];
+      for (var i = 0; i < Q.length; i++) if (Q[i].c === chapter) pool.push(Q[i].id);
+      rng = mulberry32((Date.now() ^ ((chapter + 1) * 2654435761)) >>> 0);
+      shuffle(pool, rng);
+      ids = pool.slice(0, Math.min(10, pool.length));
+      label = 'CH ' + (chapter + 1) + ' ' + CH[chapter].t;
+    } else if (mode === 'review') {
+      if (wrongSet.size === 0) return;
+      var wpool = Array.from(wrongSet);
+      rng = mulberry32((Date.now() ^ 0x9e3779b9) >>> 0);
+      shuffle(wpool, rng);
+      ids = wpool.slice(0, Math.min(10, wpool.length));
+      label = '오답 복습 덱';
+    } else if (mode === 'retry') {
+      ids = (opts.ids || []).filter(function (id) { return QMAP.has(id); });
+      if (!ids.length) return;
+      rng = mulberry32((Date.now() ^ 0x51ed270b) >>> 0);
+      label = '틀린 카드 다시 뽑기';
+    }
+    if (!ids.length) return;
+    var rounds = ids.map(function (id) { return makeRound(QMAP.get(id), rng); });
+    state.session = {
+      mode: mode, date: date, chapter: chapter, label: label, rounds: rounds,
+      idx: 0, combo: 0, maxCombo: 0, xpEarned: 0, bonusXp: 0, correct: 0,
+      wrongIds: [], results: [], cleared: 0
+    };
+    state.round = rounds[0];
+    showView('quiz');
+    paintRound();
+  }
+
+  function clearNode(node) { while (node.firstChild) node.removeChild(node.firstChild); }
+
+  function paintRound() {
+    var s = state.session, r = state.round;
+    if (!s || !r) return;
+    var q = r.q;
+    elModeLabel.textContent = s.label;
+    elQCounter.textContent = (s.idx + 1) + ' / ' + s.rounds.length;
+
+    clearNode(elPips);
+    for (var i = 0; i < s.rounds.length; i++) {
+      var p = document.createElement('i');
+      var rd = s.rounds[i];
+      p.className = 'pip' + (rd.answered ? (rd.ok ? ' ok done' : ' no done') : '') + (i === s.idx ? ' now' : '');
+      elPips.appendChild(p);
+    }
+    paintQuizXp();
+    paintCombo();
+
+    elQNo.textContent = 'Q' + (s.idx + 1);
+    elQType.textContent = r.type === 'ab' ? '2지선다' : 'O / X 판단';
+    elQType.className = 'badge type ' + (r.type === 'ab' ? 't-ab' : 't-ox');
+    elQSrc.textContent = 'CH ' + (q.c + 1) + ' ' + CH[q.c].t + ' · ' + UN[q.u].t;
+    if (q.g) { elQTag.textContent = q.g; elQTag.hidden = false; } else { elQTag.hidden = true; }
+    elQStem.textContent = r.type === 'ab' ? '빈칸에 들어갈 알맞은 표현을 고르세요.' : '밑줄 친 부분이 어법에 맞을까요?';
+
+    // 문장
+    clearNode(elQSentence);
+    if (r.type === 'ab') {
+      elQSentence.appendChild(document.createTextNode(q.p));
+      var bl = document.createElement('span');
+      bl.className = 'blank'; bl.textContent = '?';
+      bl.setAttribute('aria-label', '빈칸');
+      elQSentence.appendChild(bl);
+      elQSentence.appendChild(document.createTextNode(q.f));
+    } else {
+      elQSentence.appendChild(document.createTextNode(q.p));
+      var u = document.createElement('u');
+      u.className = 'q-ul';
+      u.textContent = r.showWrong ? q.b : q.a;
+      elQSentence.appendChild(u);
+      elQSentence.appendChild(document.createTextNode(q.f));
+    }
+
+    // 선택지
+    clearNode(elQOptions);
+    if (r.type === 'ab') {
+      elQOptions.className = 'q-options ab';
+      r.options.forEach(function (opt, idx) {
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'opt-btn';
+        b.dataset.idx = String(idx);
+        var key = document.createElement('span'); key.className = 'opt-key'; key.textContent = idx === 0 ? 'A' : 'B';
+        var txt = document.createElement('span'); txt.className = 'opt-txt'; txt.lang = 'en'; txt.textContent = opt;
+        var mk = document.createElement('span'); mk.className = 'opt-mark'; mk.textContent = '';
+        b.appendChild(key); b.appendChild(txt); b.appendChild(mk);
+        b.addEventListener('click', function () { answer(idx); });
+        elQOptions.appendChild(b);
+      });
+    } else {
+      elQOptions.className = 'q-options ox';
+      var bO = document.createElement('button');
+      bO.type = 'button'; bO.className = 'ox-btn ox-o'; bO.dataset.ox = 'O';
+      bO.innerHTML = '<span class="ox-mark">O</span><span class="ox-lbl">맞아요</span>';
+      bO.addEventListener('click', function () { answer(true); });
+      var bX = document.createElement('button');
+      bX.type = 'button'; bX.className = 'ox-btn ox-x'; bX.dataset.ox = 'X';
+      bX.innerHTML = '<span class="ox-mark">X</span><span class="ox-lbl">틀려요</span>';
+      bX.addEventListener('click', function () { answer(false); });
+      elQOptions.appendChild(bO); elQOptions.appendChild(bX);
+    }
+
+    elQCard.classList.remove('is-ok', 'is-no');
+    elQFeedback.hidden = true; elQExplain.hidden = true; elExFix.hidden = true;
+    elNextBtn.hidden = true;
+    elNextBtn.textContent = (s.idx === s.rounds.length - 1) ? '결과 보기 →' : '다음 카드 →';
+    try { window.scrollTo(0, 0); } catch (e) {}
+  }
+
+  function paintCombo() {
+    var s = state.session;
+    if (!s || s.combo < 2) { elComboChip.hidden = true; return; }
+    elComboChip.hidden = false;
+    elComboChip.innerHTML = '🔥 <b>x' + s.combo + '</b>';
+    elComboChip.style.animation = 'none';
+    void elComboChip.offsetWidth;
+    elComboChip.style.animation = '';
+  }
+
+  /* ======================= 정답 처리 ======================= */
+  function answer(choice) {
+    var s = state.session, r = state.round;
+    if (!s || !r || r.answered) return;
+    var q = r.q;
+    var ok = r.type === 'ab' ? (choice === r.answerIdx) : (choice === r.answerO);
+    r.answered = true; r.ok = ok; r.user = choice;
+
+    if (ok) { s.combo++; if (s.combo > s.maxCombo) s.maxCombo = s.combo; }
+    else { s.combo = 0; }
+
+    var gain = 0;
+    if (ok) {
+      gain = 10 + Math.min(Math.max(s.combo - 1, 0), 5) * 2; // 10, 12, 14, 16, 18, 20(최대)
+      s.xpEarned += gain;
+      s.correct++;
+      addXP(gain);
+    } else {
+      s.wrongIds.push(q.id);
+    }
+    r.gain = gain;
+
+    // 누적 기록 (탭했을 때만 저장)
+    totalAnswered++; if (ok) totalCorrect++;
+    lsSet(K_TOTAL, totalAnswered); lsSet(K_CORRECT, totalCorrect);
+    if (s.maxCombo > bestCombo) { bestCombo = s.maxCombo; lsSet(K_BEST, bestCombo); }
+
+    if (s.mode === 'chapter' && s.chapter != null) {
+      lsSet(chTotalKey(s.chapter), (Number(lsGet(chTotalKey(s.chapter)) || 0) || 0) + 1);
+      if (ok) lsSet(chCorrectKey(s.chapter), (Number(lsGet(chCorrectKey(s.chapter)) || 0) || 0) + 1);
+    }
+
+    if (!ok) {
+      wrongSet.add(q.id); lsSet(wrongKey(q.id), '1');
+    } else if (s.mode === 'review' || s.mode === 'retry') {
+      if (wrongSet.has(q.id)) { wrongSet.delete(q.id); lsDel(wrongKey(q.id)); s.cleared++; }
+    }
+
+    s.results.push({
+      qid: q.id, type: r.type, ok: ok, user: choice,
+      options: r.options || null, answerIdx: r.answerIdx, answerO: r.answerO, showWrong: !!r.showWrong
+    });
+
+    applyAnsweredUI(r, choice, ok);
+    paintCombo();
+    paintQuizXp();
+    if (elPips.children[s.idx]) elPips.children[s.idx].className = 'pip ' + (ok ? 'ok done' : 'no done') + ' now';
+    elNextBtn.hidden = false;
+    if (ok) { sfxCorrect(s.combo); } else { sfxWrong(); }
+  }
+
+  function applyAnsweredUI(r, choice, ok) {
+    var q = r.q, s = state.session;
+    elQCard.classList.add(ok ? 'is-ok' : 'is-no');
+
+    if (r.type === 'ab') {
+      // 문장을 올바른 문장으로 바꿔 보여준다
+      clearNode(elQSentence);
+      elQSentence.appendChild(document.createTextNode(q.p));
+      var good = document.createElement('strong'); good.className = 'hl-good'; good.textContent = q.a;
+      elQSentence.appendChild(good);
+      elQSentence.appendChild(document.createTextNode(q.f));
+      var btns = elQOptions.querySelectorAll('.opt-btn');
+      for (var i = 0; i < btns.length; i++) {
+        var b = btns[i];
+        b.disabled = true;
+        var mk = b.querySelector('.opt-mark');
+        if (i === r.answerIdx) { b.classList.add('correct'); if (mk) mk.textContent = '✓'; }
+        else if (i === choice) { b.classList.add('wrong'); if (mk) mk.textContent = '✗'; }
+        else { b.classList.add('dim'); }
+      }
+    } else {
+      clearNode(elQSentence);
+      elQSentence.appendChild(document.createTextNode(q.p));
+      var u = document.createElement('u');
+      u.className = 'q-ul ' + (r.showWrong ? 'bad' : 'good');
+      u.textContent = r.showWrong ? q.b : q.a;
+      elQSentence.appendChild(u);
+      elQSentence.appendChild(document.createTextNode(q.f));
+      var oBtns = elQOptions.querySelectorAll('.ox-btn');
+      for (var j = 0; j < oBtns.length; j++) {
+        var ob = oBtns[j];
+        ob.disabled = true;
+        var isO = ob.dataset.ox === 'O';
+        var isCorrect = isO === r.answerO;
+        var isUser = isO === choice;
+        if (isCorrect) ob.classList.add('correct');
+        else if (isUser) ob.classList.add('wrong');
+        else ob.classList.add('dim');
+      }
+    }
+
+    // 피드백 문구
+    var main = '';
+    if (r.type === 'ab') {
+      main = ok ? ('정답!') : ("아쉬워요! 정답은 '" + q.a + "'");
+    } else {
+      if (r.showWrong) main = ok ? ("정답! 밑줄 친 부분은 틀려요 → '" + q.a + "'") : ("아쉬워요! 밑줄 친 부분은 틀려요 → '" + q.a + "'");
+      else main = ok ? '정답! 어법에 맞는 문장이에요' : ("아쉬워요! 밑줄 친 부분 '" + q.a + "'는 어법에 맞아요");
+    }
+    elFbMain.textContent = main;
+    if (ok) {
+      elFbXp.textContent = '+' + r.gain + ' XP' + (s.combo >= 2 ? ' · 🔥 x' + s.combo : '');
+      elQFeedback.className = 'q-feedback';
+    } else {
+      elFbXp.textContent = 'XP 0 · 콤보 리셋';
+      elQFeedback.className = 'q-feedback no';
+    }
+    elQFeedback.hidden = false;
+
+    // 해설
+    elExKo.textContent = q.k;
+    elExNote.textContent = q.n;
+    elExSrc.textContent = '출처 · CH ' + (q.c + 1) + ' ' + CH[q.c].t + ' / Unit ' + pad2(UN[q.u].no) + ' ' + UN[q.u].t + ' / ' + SEC[q.s].t + ' / ' + (SRC_LABEL[q.src] || q.src);
+    if (r.type === 'ox' && r.showWrong) {
+      clearNode(elExFix);
+      var lab = document.createElement('span'); lab.className = 'fix-lbl'; lab.textContent = '올바른 문장';
+      elExFix.appendChild(lab);
+      var line = document.createElement('span'); line.lang = 'en';
+      line.appendChild(document.createTextNode(q.p));
+      var strong = document.createElement('strong'); strong.textContent = q.a;
+      line.appendChild(strong);
+      line.appendChild(document.createTextNode(q.f));
+      elExFix.appendChild(line);
+      elExFix.hidden = false;
+    } else {
+      elExFix.hidden = true;
+    }
+    elQExplain.hidden = false;
+  }
+
+  elNextBtn.addEventListener('click', function () {
+    var s = state.session; if (!s) return;
+    if (s.idx < s.rounds.length - 1) {
+      s.idx++;
+      state.round = s.rounds[s.idx];
+      paintRound();
+    } else {
+      finishSession();
+    }
+  });
+
+  /* ======================= 결과 ======================= */
+  function finishSession() {
+    var s = state.session; if (!s) return;
+    var total = s.rounds.length;
+    if (s.mode === 'daily') {
+      var key = K_STAMP + s.date;
+      var old = lsGet(key);
+      var oldSc = stampScoreOf(old);
+      var first = !old;
+      if (!oldSc || s.correct >= oldSc.n) lsSet(key, s.correct + '/' + total);
+      if (first && !s.bonusGiven) {
+        s.bonusGiven = true;
+        s.bonusXp = 20;
+        addXP(20);
+        s.xpEarned += 20;
+      }
+    }
+    renderResult();
+    showView('result');
+    if (s.mode === 'daily') sfxStamp();
+    try { window.scrollTo(0, 0); } catch (e) {}
+  }
+
+  function answerLabelOX(v) { return v ? 'O (맞다)' : 'X (틀리다)'; }
+
+  function renderResult() {
+    var s = state.session; if (!s) return;
+    var total = s.rounds.length;
+    var acc = total > 0 ? Math.round(s.correct / total * 100) : 0;
+    var label = s.mode === 'daily' ? 'DAILY QUEST CLEAR' : s.mode === 'chapter' ? ('CHAPTER ' + (s.chapter + 1) + ' CHALLENGE') : s.mode === 'review' ? 'WRONG DECK REVIEW' : 'RETRY CHALLENGE';
+    elResultLabel.textContent = label;
+    elSealScore.textContent = s.correct + '/' + total;
+    elResultSeal.className = 'result-seal' + (acc === 100 ? ' perfect' : '');
+
+    var title, sub;
+    if (acc === 100) { title = '완벽 클리어!'; sub = total + '장 모두 정답! 문법 감각이 살아 있네요.'; }
+    else if (acc >= 80) { title = '멋진 클리어!'; sub = '거의 다 맞혔어요. 틀린 카드만 다시 보면 완벽해요!'; }
+    else if (acc >= 60) { title = '좋은 도전!'; sub = '절반 넘게 맞혔어요. 틀린 카드는 오답 덱에 모아 뒀어요.'; }
+    else { title = '오늘의 카드 완주!'; sub = '틀린 카드를 오답 덱에 모아 뒀어요. 다시 맞히면 졸업!'; }
+    elResultTitle.textContent = title;
+    elResultSub.textContent = sub;
+
+    // 결과 노트
+    var note = '';
+    if (s.mode === 'daily') {
+      var streak = streakFor(new Date());
+      note = '🔥 ' + streak + '일 연속 출석! 오늘의 도장을 찍었어요.';
+      if (streak >= 7) note = '🔥 ' + streak + '일 연속 출석! 일주일 개근 달성!';
+      if (s.bonusXp > 0) note += ' (완주 보너스 +' + s.bonusXp + ' XP 포함)';
+    } else if (s.mode === 'chapter' && s.chapter != null) {
+      var tot = Number(lsGet(chTotalKey(s.chapter)) || 0) || 0;
+      var cor = Number(lsGet(chCorrectKey(s.chapter)) || 0) || 0;
+      note = 'CH ' + (s.chapter + 1) + ' ' + CH[s.chapter].t + ' 누적 정답률 ' + (tot > 0 ? Math.round(cor / tot * 100) : 0) + '% (' + tot + '문제)';
+    } else if (s.mode === 'review') {
+      note = '오답 덱에서 ' + s.cleared + '장 졸업! 남은 오답 ' + wrongSet.size + '장';
+    } else {
+      note = s.cleared > 0 ? ('오답 덱에서 ' + s.cleared + '장 졸업! 남은 오답 ' + wrongSet.size + '장') : '틀린 카드를 다시 뽑았어요';
+      if (s.bonusXp > 0) note += ' · 완주 보너스 +' + s.bonusXp + ' XP';
+    }
+    elResultNote.textContent = note;
+
+    elRsAcc.textContent = acc + '%';
+    elRsXp.textContent = '+' + s.xpEarned + ' XP';
+    elRsCombo.textContent = s.maxCombo >= 2 ? '🔥 x' + s.maxCombo : (s.maxCombo === 1 ? 'x1' : '0');
+    var li = levelInfo(xp);
+    elRsLevel.textContent = 'Lv.' + li.lv;
+    elRsLvBar.style.width = '0%';
+    (function () { var w = li.pct + '%'; setTimeout(function () { elRsLvBar.style.width = w; }, 60); })();
+    elRsLvText.textContent = li.cur + ' / ' + li.need + ' XP';
+    paintLevel();
+
+    // 틀린 카드 목록
+    clearNode(elWrongList);
+    var wrongRes = s.results.filter(function (r) { return !r.ok; });
+    if (wrongRes.length === 0) {
+      elWrongListBlock.hidden = true;
+      elRetryBtn.hidden = true;
+      var p = document.createElement('div');
+      p.className = 'perfect-panel';
+      p.textContent = '틀린 카드가 없었어요. 완벽해요!';
+      elWrongList.appendChild(p);
+      elWrongListBlock.hidden = false;
+      elWrongListHead.hidden = true;
+      elWrongListSub.textContent = '';
+    } else {
+      elWrongListBlock.hidden = false;
+      elWrongListHead.hidden = false;
+      elWrongListSub.textContent = wrongRes.length + '장 · 오답 덱에 저장돼요';
+      elRetryBtn.hidden = false;
+      wrongRes.forEach(function (res) {
+        var q = QMAP.get(res.qid); if (!q) return;
+        var card = document.createElement('div');
+        card.className = 'wrong-item';
+        var sent = document.createElement('div');
+        sent.className = 'wi-sent'; sent.lang = 'en';
+        sent.appendChild(document.createTextNode(q.p));
+        if (res.type === 'ox') {
+          var u = document.createElement('u'); u.textContent = q.a; sent.appendChild(u);
+        } else {
+          var st = document.createElement('strong'); st.textContent = q.a; sent.appendChild(st);
+        }
+        sent.appendChild(document.createTextNode(q.f));
+        card.appendChild(sent);
+
+        var ans = document.createElement('div');
+        ans.className = 'wi-ans';
+        var yourTxt, rightTxt;
+        if (res.type === 'ab') {
+          yourTxt = '내 답 · ' + (res.options && res.user != null ? res.options[res.user] : '');
+          rightTxt = '정답 · ' + q.a;
+        } else {
+          yourTxt = '내 답 · ' + (res.user ? 'O' : 'X');
+          rightTxt = '정답 · ' + (res.answerO ? 'O' : 'X') + (res.showWrong ? " ('" + q.a + "')" : '');
+        }
+        var y = document.createElement('span'); y.className = 'your'; y.textContent = yourTxt;
+        var rgt = document.createElement('span'); rgt.className = 'right'; rgt.textContent = rightTxt;
+        ans.appendChild(y); ans.appendChild(rgt);
+        card.appendChild(ans);
+
+        var exp = document.createElement('div');
+        exp.className = 'wi-exp';
+        var b1 = document.createElement('b'); b1.textContent = '해석'; exp.appendChild(b1);
+        exp.appendChild(document.createTextNode(q.k));
+        card.appendChild(exp);
+        var exp2 = document.createElement('div');
+        exp2.className = 'wi-exp';
+        var b2 = document.createElement('b'); b2.textContent = '핵심'; exp2.appendChild(b2);
+        exp2.appendChild(document.createTextNode(q.n));
+        card.appendChild(exp2);
+        elWrongList.appendChild(card);
+      });
+    }
+  }
+
+  /* ======================= 버튼 연결 ======================= */
+  elDailyBtn.addEventListener('click', function () { startSession('daily'); });
+  elReviewBtn.addEventListener('click', function () { startSession('review'); });
+  elQuitBtn.addEventListener('click', function () {
+    state.session = null; state.round = null;
+    renderHome();
+    showView('home');
+  });
+  elHomeBtn.addEventListener('click', function () {
+    state.session = null; state.round = null;
+    renderHome();
+    showView('home');
+  });
+  elRetryBtn.addEventListener('click', function () {
+    var s = state.session; if (!s) return;
+    var ids = s.results.filter(function (r) { return !r.ok; }).map(function (r) { return r.qid; });
+    if (ids.length) startSession('retry', { ids: ids });
+  });
+  elSoundToggle.addEventListener('click', function () {
+    soundOn = !soundOn;
+    lsSet(K_SOUND, soundOn ? 'on' : 'off');
+    renderHome();
+    if (soundOn) sfxStamp();
+  });
+
+  /* ======================= 시작 ======================= */
+  renderHome();
+  showView('home');
+})();
+</script>
+</body>
+</html>
