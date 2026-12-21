@@ -588,6 +588,34 @@
     color: var(--ink);
     font-weight: 700;
   }
+
+  /* Toast */
+  .toast {
+    position: fixed;
+    left: 50%;
+    bottom: calc(86px + env(safe-area-inset-bottom));
+    transform: translate(-50%, 12px);
+    width: min(calc(100% - 32px), 420px);
+    background: rgba(24, 27, 36, 0.94);
+    color: #FFFFFF;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.45;
+    text-align: center;
+    padding: 11px 14px;
+    border-radius: 14px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s;
+    z-index: 50;
+  }
+  .toast.show {
+    opacity: 1;
+    visibility: visible;
+    transform: translate(-50%, 0);
+  }
 </style>
 </head>
 <body>
@@ -726,6 +754,8 @@
   <button class="nav-btn" data-tab="stats">📊 기록</button>
 </nav>
 
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
 <script>
 (function () {
   const PREFIX = 'vocab:w_';
@@ -803,18 +833,191 @@
     }
   }
 
-  function speak(text) {
-    if (!('speechSynthesis' in window)) return;
+  // ---- 발음(speak): iOS Safari 타이밍 보완 + 온라인 오디오 폴백 + 안내 토스트 ----
+  const IN_APP_UA_RE = /KAKAOTALK|Instagram|FBAN|FBAV|NAVER/i;
+  const IS_IN_APP = IN_APP_UA_RE.test(navigator.userAgent || '');
+  const TOAST_MSG_IN_APP = '카톡 등에선 발음이 막힐 수 있어요. Safari나 Chrome으로 열어 주세요';
+  const TOAST_MSG_FAIL = '이 기기에서 발음 재생이 안 돼요. 무음 모드 해제 또는 Chrome/Safari를 확인해 주세요';
+
+  let toastTimer = null;
+  function showToast(msg) {
+    const el = document.getElementById('toast');
+    if (!el) return;
+    el.textContent = msg;
+    el.classList.add('show');
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => { el.classList.remove('show'); }, 4200);
+  }
+  function showSpeakFailToast() {
+    showToast(IS_IN_APP ? TOAST_MSG_IN_APP : TOAST_MSG_FAIL);
+  }
+
+  let cachedEnVoice = null;
+  function refreshEnglishVoice() {
     try {
-      window.speechSynthesis.cancel();
-      const u = new SpeechSynthesisUtterance(text);
-      u.lang = 'en-US';
-      u.rate = 0.92;
-      const voices = window.speechSynthesis.getVoices ? window.speechSynthesis.getVoices() : [];
-      const enVoice = voices.find(v => /^en[-_]US/i.test(v.lang)) || voices.find(v => /^en/i.test(v.lang));
-      if (enVoice) u.voice = enVoice;
-      window.speechSynthesis.speak(u);
+      const synth = window.speechSynthesis;
+      if (!synth || typeof synth.getVoices !== 'function') return cachedEnVoice;
+      const voices = synth.getVoices() || [];
+      const en = voices.find(v => /^en[-_]US/i.test(v.lang || '')) || voices.find(v => /^en/i.test(v.lang || ''));
+      if (en) cachedEnVoice = en;
+      return en || cachedEnVoice;
+    } catch (_) { return cachedEnVoice; }
+  }
+  if ('speechSynthesis' in window) {
+    try {
+      const synth = window.speechSynthesis;
+      refreshEnglishVoice();
+      if (typeof synth.addEventListener === 'function') synth.addEventListener('voiceschanged', refreshEnglishVoice);
+      else synth.onvoiceschanged = refreshEnglishVoice;
+      refreshEnglishVoice();
     } catch (_) {}
+  }
+
+  let speakSeq = 0;
+  let currentAudio = null;
+
+  function stopFallbackAudio() {
+    if (!currentAudio) return;
+    const a = currentAudio;
+    currentAudio = null;
+    try { a.onplaying = null; a.onended = null; a.onerror = null; } catch (_) {}
+    try { a.pause(); } catch (_) {}
+    try { a.removeAttribute('src'); } catch (_) {}
+    try { a.load(); } catch (_) {}
+  }
+
+  function buildAudioCandidates(word) {
+    const list = [];
+    const clean = word.replace(/\s+/g, ' ').trim();
+    if (!clean || clean.length > 120) return list;
+    // 1) Youdao 발음 MP3 (단어·구 모두 동작 확인됨, type=2는 항상 MP3)
+    list.push('https://dict.youdao.com/dictvoice?type=2&audio=' + encodeURIComponent(clean));
+    // 2) Google 사전 발음 MP3 (단어 형태만 지원. 자주 쓰는 단어 커버리지 보완용)
+    if (/^[A-Za-z][A-Za-z'-]*$/.test(clean)) {
+      list.push('https://ssl.gstatic.com/dictionary/static/sounds/20200429/' + encodeURIComponent(clean.toLowerCase()) + '--_us_1.mp3');
+    }
+    return list;
+  }
+
+  function speakWithAudio(word, seq) {
+    const urls = buildAudioCandidates(word);
+    if (!urls.length) { showSpeakFailToast(); return; }
+    let idx = 0;
+    const tryNext = () => {
+      if (seq !== speakSeq) return;
+      if (idx >= urls.length) { showSpeakFailToast(); return; }
+      const url = urls[idx++];
+      const audio = new Audio();
+      currentAudio = audio;
+      let settled = false;
+      let timer = null;
+      audio.preload = 'auto';
+      try { audio.setAttribute('playsinline', ''); } catch (_) {}
+      const clearTimer = () => { if (timer) { clearTimeout(timer); timer = null; } };
+      const ok = () => { settled = true; clearTimer(); };
+      const fail = () => {
+        if (settled) return;
+        settled = true;
+        clearTimer();
+        try { audio.onplaying = null; audio.onended = null; audio.onerror = null; } catch (_) {}
+        if (currentAudio === audio) currentAudio = null;
+        try { audio.pause(); } catch (_) {}
+        tryNext();
+      };
+      audio.onplaying = ok;
+      audio.onended = () => {
+        clearTimer();
+        if (currentAudio === audio) currentAudio = null;
+      };
+      audio.onerror = fail;
+      audio.src = url;
+      timer = setTimeout(() => { if (!settled) fail(); }, 3500);
+      let p = null;
+      try { p = audio.play(); } catch (_) { fail(); return; }
+      if (p && typeof p.then === 'function') {
+        p.then(ok).catch(fail);
+      }
+    };
+    tryNext();
+  }
+
+  function speakWithSynth(word, seq, synth) {
+    let started = false;
+    let fellBack = false;
+    let watchdog = null;
+
+    const fallback = () => {
+      if (seq !== speakSeq || started || fellBack) return;
+      fellBack = true;
+      if (watchdog) { clearTimeout(watchdog); watchdog = null; }
+      try { synth.cancel(); } catch (_) {}
+      speakWithAudio(word, seq);
+    };
+
+    const launch = () => {
+      if (seq !== speakSeq || fellBack) return;
+      try {
+        const u = new SpeechSynthesisUtterance(word);
+        u.lang = 'en-US';
+        u.rate = 0.92;
+        const v = refreshEnglishVoice();
+        if (v) u.voice = v;
+        u.onstart = function () {
+          if (seq !== speakSeq) return;
+          started = true;
+          if (watchdog) { clearTimeout(watchdog); watchdog = null; }
+        };
+        u.onend = function () {
+          if (seq !== speakSeq) return;
+          if (watchdog) { clearTimeout(watchdog); watchdog = null; }
+        };
+        u.onerror = function (e) {
+          if (seq !== speakSeq) return;
+          const reason = e && e.error ? e.error : '';
+          // 우리가 cancel()해서 발생한 오류는 폴백 대상이 아님
+          if (reason === 'interrupted' || reason === 'canceled') return;
+          fallback();
+        };
+        synth.speak(u);
+        watchdog = setTimeout(() => { if (!started) fallback(); }, 1200);
+      } catch (_) {
+        fallback();
+      }
+    };
+
+    try {
+      if (synth.paused && typeof synth.resume === 'function') {
+        try { synth.resume(); } catch (_) {}
+      }
+      if (synth.speaking || synth.pending) {
+        try { synth.cancel(); } catch (_) {}
+        // iOS Safari가 cancel() 직후 같은 프레임의 speak()를 삼키는 문제 방지
+        setTimeout(launch, 70);
+      } else {
+        launch();
+      }
+    } catch (_) {
+      fallback();
+    }
+  }
+
+  function speak(text) {
+    const word = String(text == null ? '' : text).trim();
+    if (!word) return;
+    const seq = ++speakSeq;
+    stopFallbackAudio();
+    const synth = ('speechSynthesis' in window) ? window.speechSynthesis : null;
+    const hasUtterance = typeof window.SpeechSynthesisUtterance === 'function';
+    let voices = [];
+    try {
+      voices = (synth && typeof synth.getVoices === 'function') ? (synth.getVoices() || []) : [];
+    } catch (_) { voices = []; }
+    if (!synth || !hasUtterance || !voices.length) {
+      // Web Speech 미지원이거나 음성 목록이 비어 있음 → 온라인 오디오 폴백
+      speakWithAudio(word, seq);
+      return;
+    }
+    speakWithSynth(word, seq, synth);
   }
 
   function shuffle(arr) {
