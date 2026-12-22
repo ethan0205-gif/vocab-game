@@ -853,12 +853,16 @@
   }
 
   let cachedEnVoice = null;
+  function pickEnglishVoice(voices) {
+    if (!voices || !voices.length) return null;
+    return voices.find(v => /^en[-_]US/i.test(v.lang || '')) || voices.find(v => /^en/i.test(v.lang || '')) || null;
+  }
   function refreshEnglishVoice() {
     try {
       const synth = window.speechSynthesis;
       if (!synth || typeof synth.getVoices !== 'function') return cachedEnVoice;
       const voices = synth.getVoices() || [];
-      const en = voices.find(v => /^en[-_]US/i.test(v.lang || '')) || voices.find(v => /^en/i.test(v.lang || ''));
+      const en = pickEnglishVoice(voices);
       if (en) cachedEnVoice = en;
       return en || cachedEnVoice;
     } catch (_) { return cachedEnVoice; }
@@ -946,10 +950,16 @@
     let fellBack = false;
     let watchdog = null;
 
-    const fallback = () => {
-      if (seq !== speakSeq || started || fellBack) return;
-      fellBack = true;
+    const clearWatchdog = () => {
       if (watchdog) { clearTimeout(watchdog); watchdog = null; }
+    };
+
+    // watchdog 만료 또는 실제 오류(onerror) 시에만 온라인 오디오로 폴백
+    const fallback = (fromError) => {
+      if (seq !== speakSeq || fellBack) return;
+      if (started && !fromError) return;
+      fellBack = true;
+      clearWatchdog();
       try { synth.cancel(); } catch (_) {}
       speakWithAudio(word, seq);
     };
@@ -960,28 +970,39 @@
         const u = new SpeechSynthesisUtterance(word);
         u.lang = 'en-US';
         u.rate = 0.92;
-        const v = refreshEnglishVoice();
+        // voices가 비어 있으면(iOS Safari/WKWebView 등) u.voice를 설정하지 않고 u.lang='en-US'만으로 실행
+        let voicesNow = [];
+        try {
+          voicesNow = (typeof synth.getVoices === 'function') ? (synth.getVoices() || []) : [];
+        } catch (_) { voicesNow = []; }
+        const v = voicesNow.length ? (pickEnglishVoice(voicesNow) || cachedEnVoice) : null;
         if (v) u.voice = v;
         u.onstart = function () {
           if (seq !== speakSeq) return;
           started = true;
-          if (watchdog) { clearTimeout(watchdog); watchdog = null; }
+          clearWatchdog();
         };
         u.onend = function () {
           if (seq !== speakSeq) return;
-          if (watchdog) { clearTimeout(watchdog); watchdog = null; }
+          clearWatchdog();
         };
         u.onerror = function (e) {
           if (seq !== speakSeq) return;
           const reason = e && e.error ? e.error : '';
           // 우리가 cancel()해서 발생한 오류는 폴백 대상이 아님
-          if (reason === 'interrupted' || reason === 'canceled') return;
-          fallback();
+          if (reason === 'interrupted' || reason === 'canceled') { clearWatchdog(); return; }
+          fallback(true);
         };
         synth.speak(u);
-        watchdog = setTimeout(() => { if (!started) fallback(); }, 1200);
+        watchdog = setTimeout(() => {
+          watchdog = null;
+          if (seq !== speakSeq || started || fellBack) return;
+          // onstart가 지연·미발생이어도 실제로 재생 중이면 말을 자르지 않는다
+          if (synth.speaking || synth.pending) { started = true; return; }
+          fallback();
+        }, 1800);
       } catch (_) {
-        fallback();
+        fallback(true);
       }
     };
 
@@ -1008,15 +1029,12 @@
     stopFallbackAudio();
     const synth = ('speechSynthesis' in window) ? window.speechSynthesis : null;
     const hasUtterance = typeof window.SpeechSynthesisUtterance === 'function';
-    let voices = [];
-    try {
-      voices = (synth && typeof synth.getVoices === 'function') ? (synth.getVoices() || []) : [];
-    } catch (_) { voices = []; }
-    if (!synth || !hasUtterance || !voices.length) {
-      // Web Speech 미지원이거나 음성 목록이 비어 있음 → 온라인 오디오 폴백
+    if (!synth || !hasUtterance || typeof synth.speak !== 'function') {
+      // Web Speech 자체가 없는 환경 → 온라인 오디오 폴백
       speakWithAudio(word, seq);
       return;
     }
+    // voices 목록이 비어 있어도(예: iOS Safari/WKWebView) 내장 Web Speech를 먼저 시도한다
     speakWithSynth(word, seq, synth);
   }
 
